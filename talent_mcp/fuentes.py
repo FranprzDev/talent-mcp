@@ -299,3 +299,124 @@ def wikidata_buscar(nombre: str, limite: int = 5) -> list[dict]:
             }
         )
     return salida
+
+
+# --------------------------------------------------------------------------
+# Buscadores: perfiles públicos indexados (site:linkedin.com/in)
+# --------------------------------------------------------------------------
+
+MOTOR = os.environ.get("TALENT_MCP_BUSCADOR", "duckduckgo")
+
+
+def _limpiar_html(t: str) -> str:
+    import re
+
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t or "")).strip()
+
+
+def _resultados_ddg(consulta: str, limite: int) -> list[dict]:
+    import re
+
+    url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": consulta})
+    datos = get_json(url, "DuckDuckGo") if False else None  # DDG devuelve HTML, no JSON
+    host = urllib.parse.urlparse(url).netloc
+    _esperar_turno(host)
+    pedido = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    try:
+        with urllib.request.urlopen(pedido, timeout=25) as r:
+            html = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise FuenteError(
+            "DuckDuckGo",
+            f"HTTP {e.code}: el buscador bloquea pedidos desde servidores. Corré el MCP desde una "
+            "conexión normal o configurá TALENT_MCP_BUSCADOR_CMD con tu proveedor.",
+            url,
+        ) from e
+    salida = []
+    for bloque in re.findall(r'<a rel="nofollow" class="result__a" href="([^"]+)"[^>]*>(.*?)</a>', html)[:limite]:
+        enlace, titulo = bloque
+        salida.append({"titulo": _limpiar_html(titulo), "url": enlace, "snippet": ""})
+    if not salida:
+        for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', html):
+            salida.append({"titulo": _limpiar_html(m.group(2)), "url": m.group(1), "snippet": ""})
+    return salida[:limite]
+
+
+def _resultados_bing(consulta: str, limite: int) -> list[dict]:
+    import re
+
+    url = "https://www.bing.com/search?" + urllib.parse.urlencode({"q": consulta, "count": limite})
+    host = urllib.parse.urlparse(url).netloc
+    _esperar_turno(host)
+    pedido = urllib.request.Request(
+        url, headers={"User-Agent": UA, "Accept": "text/html", "Accept-Language": "en-US,en;q=0.9"}
+    )
+    try:
+        with urllib.request.urlopen(pedido, timeout=25) as r:
+            html = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise FuenteError("Bing", f"HTTP {e.code}", url) from e
+    salida = []
+    for bloque in re.findall(r'<li class="b_algo".*?</li>', html, re.S)[:limite]:
+        m = re.search(r'<h2>.*?<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', bloque, re.S)
+        if not m:
+            continue
+        salida.append({"titulo": _limpiar_html(m.group(2)), "url": m.group(1), "snippet": ""})
+    return salida
+
+
+def _resultados_cmd(consulta: str, limite: int) -> list[dict]:
+    """Backend propio: TALENT_MCP_BUSCADOR_CMD='mi-comando {q}' que imprime JSON."""
+    import subprocess
+
+    plantilla = os.environ.get("TALENT_MCP_BUSCADOR_CMD", "")
+    if not plantilla:
+        raise FuenteError("buscador propio", "TALENT_MCP_BUSCADOR_CMD no está configurado")
+    comando = plantilla.replace("{q}", consulta)
+    proceso = subprocess.run(comando, shell=True, capture_output=True, text=True, timeout=60)
+    if proceso.returncode != 0:
+        raise FuenteError("buscador propio", proceso.stderr.strip()[:200] or "salió con error")
+    datos = json.loads(proceso.stdout or "[]")
+    return [
+        {"titulo": d.get("title", ""), "url": d.get("url", ""), "snippet": d.get("snippet", "")}
+        for d in datos[:limite]
+    ]
+
+
+def buscar_web(consulta: str, limite: int = 10, motor: str | None = None) -> list[dict]:
+    """Resultados del buscador para una consulta. Nunca inventa: si falla, levanta FuenteError."""
+    motor = (motor or MOTOR).lower()
+    if motor == "cmd":
+        return _resultados_cmd(consulta, limite)
+    if motor == "bing":
+        return _resultados_bing(consulta, limite)
+    return _resultados_ddg(consulta, limite)
+
+
+def perfiles(consulta: str, limite: int = 10, motor: str | None = None) -> list[dict]:
+    """Perfiles públicos de LinkedIn que el buscador tiene indexados.
+
+    Solo lo indexado y público: no se entra a LinkedIn, no se usa sesión, no se scrapea
+    detrás del login. Cada resultado trae el título tal cual, que es de donde salen
+    nombre, cargo y empresa.
+    """
+    resultados = buscar_web(f"{consulta} site:linkedin.com/in", limite, motor)
+    salida = []
+    for r in resultados:
+        url = r.get("url", "")
+        if "linkedin.com/in/" not in url:
+            continue
+        titulo = re.sub(r"\s*[-|]\s*LinkedIn\s*$", "", r.get("titulo", ""), flags=re.I)
+        partes = [p.strip() for p in re.split(r"\s+[-–]\s+", titulo) if p.strip()]
+        salida.append(
+            {
+                "nombre": partes[0] if partes else "",
+                "cargo": partes[1] if len(partes) > 1 else "",
+                "organizacion": " - ".join(partes[2:]) if len(partes) > 2 else "",
+                "titulo": titulo,
+                "url": url.split("?")[0],
+                "snippet": r.get("snippet", ""),
+                "fuente": "Buscador (perfil público)",
+            }
+        )
+    return salida
