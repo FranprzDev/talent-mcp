@@ -1,0 +1,31 @@
+{
+  "nota": "Los 26 nombres del relevamiento del 19/12/2026 sobre Unblock, usados como caso de prueba: el MCP tiene que poder reencontrar a cada uno desde fuentes abiertas, o marcar que no pudo.",
+  "personas": [
+    {"nombre": "Michael Intrator", "organizacion": "CoreWeave", "busqueda": "financiamiento"},
+    {"nombre": "Rick Shrotri", "organizacion": "Digital Alpha Advisors", "busqueda": "financiamiento"},
+    {"nombre": "Billy Libby", "organizacion": "Upper90", "busqueda": "financiamiento"},
+    {"nombre": "Michael Bricker", "organizacion": "Stonepeak", "busqueda": "financiamiento"},
+    {"nombre": "Marc Zahr", "organizacion": "Blue Owl Capital", "busqueda": "financiamiento"},
+    {"nombre": "Alan Waxman", "organizacion": "Sixth Street", "busqueda": "financiamiento"},
+    {"nombre": "Marc Ganzi", "organizacion": "DigitalBridge", "busqueda": "financiamiento"},
+    {"nombre": "Brent Canada", "organizacion": "Ares Management", "busqueda": "financiamiento"},
+    {"nombre": "Sharif Metwalli", "organizacion": "Vantage Data Centers", "busqueda": "financiamiento"},
+    {"nombre": "Carl J. Fleming", "organizacion": "McDermott Will & Emery", "busqueda": "financiamiento"},
+    {"nombre": "Chase Lochmiller", "organizacion": "Crusoe", "busqueda": "financiamiento"},
+    {"nombre": "Michael Skelly", "organizacion": "Grid United", "busqueda": "transmision"},
+    {"nombre": "Clarke Bruno", "organizacion": "Anbaric Development Partners", "busqueda": "transmision"},
+    {"nombre": "Hunter Armistead", "organizacion": "Pattern Energy", "busqueda": "transmision"},
+    {"nombre": "Paul Segal", "organizacion": "LS Power", "busqueda": "transmision"},
+    {"nombre": "Andreas Schierenbeck", "organizacion": "Hitachi Energy", "busqueda": "transmision"},
+    {"nombre": "Christian Bruch", "organizacion": "Siemens Energy", "busqueda": "transmision"},
+    {"nombre": "Scott Strazik", "organizacion": "GE Vernova", "busqueda": "transmision"},
+    {"nombre": "Massimo Battaini", "organizacion": "Prysmian", "busqueda": "transmision"},
+    {"nombre": "Manuel Resendiz", "organizacion": "Prolec GE", "busqueda": "transmision"},
+    {"nombre": "Rob Gramlich", "organizacion": "Grid Strategies", "busqueda": "transmision"},
+    {"nombre": "Ric O'Connell", "organizacion": "GridLab", "busqueda": "transmision"},
+    {"nombre": "Debra Lew", "organizacion": "Energy Systems Integration Group", "busqueda": "transmision"},
+    {"nombre": "Joseph Rand", "organizacion": "Lawrence Berkeley National Laboratory", "busqueda": "transmision"},
+    {"nombre": "Olga Patricia Castaño", "organizacion": "ISA Interconexión Eléctrica", "busqueda": "transmision"},
+    {"nombre": "Pablo Tarca", "organizacion": "Transener", "busqueda": "transmision"}
+  ]
+}
