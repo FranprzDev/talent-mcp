@@ -1,13 +1,11 @@
 # talent-mcp
 
-Un servidor MCP para encontrar **personas muy específicas** en fuentes abiertas: quién estructura deuda ABS contra contratos de compute, quién investiga el envejecimiento de transformadores de potencia en Sudamérica, quién firma las emisiones de un data center.
+Le das lo que buscás —«gente que estructuraba deuda para data centers», «experto en transformadores en Brasil»— y te devuelve **nombres**: personas concretas con cargo, organización, país, por qué encajan y el link a su perfil público.
 
-Le das un perfil y devuelve gente concreta: nombre, cargo, organización, país, por qué encaja, la URL exacta donde aparece y el canal para llegar. Si no puede verificar algo, lo marca. No inventa nombres.
-
-Sin claves pagas. Sin dependencias. Sin scraping detrás de logins.
+Es un servidor MCP. Se conecta a Claude, ChatGPT o Cursor y se usa desde ahí, en tus palabras. Sin claves pagas, sin dependencias, sin scraping autenticado.
 
 ```
-$ python3 -m talent_mcp          # habla MCP por stdio
+$ python3 -m talent_mcp
 ```
 
 ## Instalación en un comando
@@ -16,24 +14,15 @@ $ python3 -m talent_mcp          # habla MCP por stdio
 git clone https://github.com/FranprzDev/talent-mcp && cd talent-mcp && python3 -m talent_mcp
 ```
 
-No hay nada que instalar: Python 3.10+ y la biblioteca estándar. Si preferís tenerlo como comando:
+Python 3.10+ y nada más. Para tenerlo como comando: `pip install . && talent-mcp`.
 
-```bash
-pip install .
-talent-mcp
-```
-
-**Antes de usarlo**, configurá un contacto para la SEC (es obligatorio para su API):
+Configurá un contacto antes de usarlo (la SEC lo exige para su API):
 
 ```bash
 export TALENT_MCP_UA='talent-mcp/0.1 (tu@correo.com)'
 ```
 
-Sin eso, `buscar_deals` devuelve un error explicando esto y el resto de las herramientas funcionan igual.
-
-## Conectarlo a un cliente MCP
-
-Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json`) o Cursor:
+## Conectarlo
 
 ```json
 {
@@ -48,69 +37,71 @@ Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json
 }
 ```
 
-## Las cinco herramientas
+## Las herramientas
 
-| herramienta | qué hace | fuentes |
-| --- | --- | --- |
-| `buscar_autores(consulta, limite, desde)` | quién publica sobre un tema, con institución y país | Crossref, OpenAlex, Semantic Scholar |
-| `buscar_deals(consulta, formularios, limite)` | quién presenta operaciones de deuda y en qué formulario | SEC EDGAR full-text |
-| `buscar_comites(consulta)` | qué padrón o comité público conviene consultar y cómo | catálogo de 15 fuentes (IEC, CIGRE, IEEE, rating agencies, ORCID…) |
-| `verificar_persona(nombre, organizacion)` | qué fuentes respaldan el cargo y el rol de una persona | Wikidata, ORCID, Crossref, SEC EDGAR |
-| `construir_mapa(perfil, limite, verificar)` | combina todo y devuelve el mapa con evidencia por nombre | todas |
+| herramienta | qué devuelve |
+| --- | --- |
+| **`buscar_personas(perfil, limite, terminos, perfiles)`** | **la lista de nombres**. Es la que se usa. |
+| `buscar_perfiles(consulta, limite)` | solo los perfiles públicos indexados por el buscador, con nombre, cargo y empresa |
+| `buscar_autores(consulta, limite, desde)` | quién publica sobre el tema, con institución y país |
+| `buscar_deals(consulta, formularios, limite)` | quién presenta operaciones de deuda en SEC EDGAR |
+| `buscar_comites(consulta)` | qué padrón o comité conviene consultar y cómo |
+| `verificar_persona(nombre, organizacion)` | qué fuentes respaldan el cargo de una persona |
 
-Ejemplo de llamada:
+Ejemplo:
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
-  "name":"construir_mapa",
-  "arguments":{"perfil":"alguien que estructura deuda ABS contra contratos de compute","limite":10,"verificar":3}}}
+  "name":"buscar_personas",
+  "arguments":{"perfil":"gente que estructuraba deuda para data centers",
+               "terminos":"data center asset backed securities",
+               "limite":10}}}
 ```
 
-Y la respuesta, recortada:
+Devuelve:
 
 ```json
-{
-  "perfil": "alguien que estructura deuda ABS contra contratos de compute",
-  "personas": [
-    {"nombre": "…", "organizacion": "…", "nivel_evidencia": "alta",
-     "fuentes": [{"tipo": "Crossref", "url": "https://doi.org/…"},
-                 {"tipo": "SEC EDGAR", "url": "https://www.sec.gov/Archives/…"}]}
-  ],
-  "organizaciones": ["Aligned Data Centers Issuer LLC", "…"],
-  "comites": [{"nombre": "SEC EDGAR — búsqueda full-text", "url": "…"}],
-  "errores": [{"fuente": "OpenAlex", "motivo": "sin clave comparte presupuesto diario"}]
-}
+{"perfil": "gente que estructuraba deuda para data centers",
+ "total": 6,
+ "personas": [
+   {"nombre": "…", "cargo": "Head of Capital Markets", "organizacion": "…",
+    "pais": "US", "por_que": "Su perfil público dice «…». Salió buscando: …",
+    "perfil": "https://www.linkedin.com/in/…", "nivel_evidencia": "media",
+    "fuentes": [{"tipo": "Perfil público (buscador)", "url": "…"}]}],
+ "errores": [], "resumen": "6 personas. 6 con perfil público."}
 ```
+
+## LinkedIn: qué se puede y qué no
+
+Esto es importante y está en el código, no solo acá:
+
+- **No se scrapea LinkedIn.** Nada de sesión, nada de leer perfiles detrás del login, nada de automatizar invitaciones. Eso viola sus términos y te puede costar la cuenta.
+- **Lo que sí se hace** es buscar perfiles **públicos que los buscadores ya tienen indexados** (`site:linkedin.com/in …`) y leer el título que devuelve el resultado: de ahí salen nombre, cargo y empresa.
+- Esa búsqueda depende de un buscador. **Desde un servidor, los buscadores gratuitos bloquean** (DuckDuckGo devuelve 403). Desde una conexión normal funciona. Si está bloqueado, la herramienta lo dice en `errores` y sigue con las otras fuentes: no inventa perfiles.
+- Para que ande en cualquier lado, apuntá `TALENT_MCP_BUSCADOR_CMD` a tu proveedor (Brave, Serper, Google CSE) o a un script propio que imprima `[{"title","url","snippet"}]` con `{q}` como consulta.
+
+Si buscás en español, pasá también los términos en inglés en `terminos`: las fuentes (papers, filings) están casi todas en inglés.
 
 ## Cómo decide qué es evidencia
 
 - **alta**: dos fuentes independientes que confirman la organización.
 - **media**: una fuente que la confirma.
-- **baja**: solo identidad (nombre + ORCID o Wikidata), que puede ser un homónimo.
-- **sin-verificar**: ninguna. No significa que la persona no exista.
+- **baja**: solo identidad, que puede ser un homónimo.
+- **sin-verificar**: ninguna.
 
-Con organización, una fuente solo cuenta si la nombra. Un paper de otro "M. Intrator" no prueba nada sobre el CEO de CoreWeave: esos casos van a `descartadas` con el motivo, no se borran.
+Con organización, una fuente solo cuenta si la nombra. Los homónimos van a `descartadas` con el motivo. Lo que no responde queda en `errores` y nunca se rellena.
 
-Cuando una fuente no responde (OpenAlex sin clave comparte un presupuesto diario; Semantic Scholar devuelve 429 seguido), el error viaja en `errores` y el resto sigue. Nunca se rellena el hueco.
-
-## Demo: el caso Unblock
-
-`demo/demo_unblock.py` corre el MCP contra los 26 nombres de un relevamiento real del 19/12/2026 (11 de financiamiento de compute y 15 de transmisión eléctrica) y escribe `demo/salida-unblock.md` y `demo/mapa.html`.
+## Demo
 
 ```bash
 export TALENT_MCP_UA='talent-mcp/0.1 (tu@correo.com)'
 python3 demo/demo_unblock.py
 ```
 
-Resultado de la corrida del 19/12/2026, solo con fuentes abiertas:
+Corre dos búsquedas reales y escribe `demo/salida-busqueda.md`. Resultado de la corrida del 19/12/2026:
 
-- **19 de 26** nombres reencontrados con al menos una fuente.
-- **8** con evidencia alta, **18** media, **9** baja, **7** sin verificar.
-- financiamiento: 8 de 11 · transmisión: 11 de 15.
-
-Y los mapas generados desde cero por tema, sin conocer la lista de antemano, devuelven gente real del rubro: por ejemplo, ingenieros de transformadores de Essential Energy y de Maschinenfabrik Reinhausen, con el DOI de su paper.
-
-Lo que la demo también muestra: los ejecutivos que no publican ni firman filings quedan en `sin-verificar`. Para esa gente la vía sigue siendo el padrón del comité, la nota de prensa o la página de la empresa — y el MCP te dice cuál mirar en vez de inventar el cargo.
+- «experto en transformadores de potencia y envejecimiento de flota»: 8 personas con nombre, empresa y el paper que las respalda —Alexei Babizki y Philipp Birgmeier (Maschinenfabrik Reinhausen), Thomas Brock (Netze Duisburg), entre otros.
+- «gente que estructura deuda ABS para data centers»: 1 persona desde literatura; los nombres de banca no están en papers ni en filings, están en LinkedIn, y esa pata necesita un buscador que no esté bloqueado desde el servidor. Es el límite real, dicho sin vueltas.
 
 ## Tests
 
@@ -118,36 +109,35 @@ Lo que la demo también muestra: los ejecutivos que no publican ni firman filing
 python3 -m unittest discover -s tests -v
 ```
 
-Once tests, sin red: cada fuente se reemplaza por un stub. Cubren el agrupado de autores, la caída de una fuente, la deduplicación de emisores, el catálogo, los niveles de evidencia y el handshake MCP completo (`initialize`, `tools/list`).
+Doce tests, sin red: agrupado de autores, caída de una fuente, filtro de relevancia por título, deduplicación de emisores, catálogo, niveles de evidencia y handshake MCP completo.
 
 ## Variables de entorno
 
 | variable | para qué | default |
 | --- | --- | --- |
-| `TALENT_MCP_UA` | User-Agent; la SEC exige un correo | sin correo (EDGAR queda deshabilitado) |
+| `TALENT_MCP_UA` | User-Agent; la SEC exige un correo | sin correo (EDGAR deshabilitado) |
+| `TALENT_MCP_BUSCADOR` | `duckduckgo`, `bing` o `cmd` | `duckduckgo` |
+| `TALENT_MCP_BUSCADOR_CMD` | comando propio, con `{q}` | — |
 | `TALENT_MCP_CACHE` | carpeta de caché | `~/.cache/talent-mcp` |
-| `TALENT_MCP_CACHE_SEGUNDOS` | vigencia del caché | `86400` |
-| `TALENT_MCP_MIN_INTERVALO` | segundos mínimos entre llamadas al mismo host | `1.0` |
-| `TALENT_MCP_SIN_CACHE` | `1` para no usar caché | — |
+| `TALENT_MCP_MIN_INTERVALO` | segundos entre llamadas al mismo host | `1.0` |
 
 ## Estructura
 
 ```
-talent_mcp/fuentes.py        clientes de cada API (caché, límite de ritmo, errores)
-talent_mcp/herramientas.py   las cinco herramientas y la lógica de evidencia
+talent_mcp/fuentes.py        APIs (Crossref, OpenAlex, Semantic Scholar, EDGAR, ORCID, Wikidata) y buscador
+talent_mcp/herramientas.py   las herramientas y la lógica de evidencia
 talent_mcp/servidor.py       MCP por stdio (JSON-RPC 2.0), sin SDK
-talent_mcp/catalogo.json     el catálogo de padrones y comités
-demo/demo_unblock.py         la demo con el caso real
-tests/test_herramientas.py   11 tests sin red
+talent_mcp/catalogo.json     catálogo de padrones y comités
+demo/demo_unblock.py         dos búsquedas reales
+tests/test_herramientas.py   12 tests sin red
 ```
 
-## Límites conocidos
+## Límites
 
-- **OpenAlex** sin clave comparte un presupuesto diario por IP y puede devolver cero resultados con un aviso. Con clave gratuita (pidiéndola con un correo) el límite es propio.
-- **Semantic Scholar** devuelve 429 con frecuencia desde IPs compartidas; la clave gratuita amplía el límite.
-- **Crossref** no siempre trae afiliación; sin afiliación, un paper confirma que la persona publica, no dónde trabaja.
-- **Cargos**: cambian sin aviso. El MCP confirma que el nombre aparece en una fuente, no que el cargo siga vigente hoy.
-- **Homónimos**: `baja` es una advertencia, no una condena. `verificar_persona` devuelve también las descartadas para que se vea qué quedó afuera y por qué.
+- OpenAlex sin clave comparte un presupuesto diario por IP; Semantic Scholar devuelve 429 seguido. Con clave gratuita se arregla.
+- Crossref no siempre trae afiliación.
+- Los cargos cambian sin aviso: el MCP confirma que el nombre aparece en una fuente, no que el cargo siga vigente hoy.
+- Sin un buscador disponible no hay perfiles: hay nombres por paper o por filing, y el aviso correspondiente.
 
 ## Licencia
 
