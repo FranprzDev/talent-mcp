@@ -44,6 +44,14 @@ def nivel_evidencia(fuentes_distintas: int, tiene_organizacion: bool) -> str:
     return "sin-verificar"
 
 
+def _relevante(titulo: str, consulta: str) -> bool:
+    """El título del trabajo tiene que compartir al menos dos palabras con la búsqueda."""
+    claves = set(palabras(consulta))
+    if len(claves) < 2:
+        return True
+    return len(claves & set(palabras(titulo))) >= 2
+
+
 def _agrupar(apariciones: list[dict]) -> list[dict]:
     personas: dict[str, dict] = {}
     for a in apariciones:
@@ -118,6 +126,7 @@ def buscar_autores(consulta: str, limite: int = 10, desde: int | None = None) ->
         except FuenteError as e:
             errores.append({"fuente": e.fuente, "motivo": e.motivo})
 
+    apariciones = [a for a in apariciones if _relevante(a.get("trabajo", ""), consulta)]
     personas = _agrupar(apariciones)[: max(1, limite)]
     return {
         "consulta": consulta,
@@ -319,55 +328,127 @@ def verificar_persona(nombre: str, organizacion: str = "") -> dict:
 # --------------------------------------------------------------------------
 
 
-def construir_mapa(perfil: str, limite: int = 10, verificar: int = 0) -> dict:
-    """Combina las cuatro herramientas y devuelve el mapa con evidencia por nombre."""
-    autores = buscar_autores(perfil, limite=max(limite * 2, 10))
-    deals = buscar_deals(perfil, None, limite=limite)
-    comites = buscar_comites(perfil, limite=5)
+def buscar_perfiles(consulta: str, limite: int = 10) -> dict:
+    """Perfiles públicos de LinkedIn indexados por el buscador para una consulta."""
+    errores = []
+    try:
+        gente = fuentes.perfiles(consulta, limite)
+    except FuenteError as e:
+        gente = []
+        errores.append({"fuente": e.fuente, "motivo": e.motivo})
+    return {
+        "consulta": consulta,
+        "total": len(gente),
+        "personas": gente,
+        "errores": errores,
+        "nota": "Solo perfiles públicos indexados: no se entra a LinkedIn ni se usa una sesión. "
+        "Si el buscador bloquea al servidor, la lista viene vacía y el motivo está en 'errores'.",
+    }
 
-    personas = autores["personas"][: max(1, limite)]
 
-    if verificar > 0:
-        for persona in personas[:verificar]:
-            chequeo = verificar_persona(persona["nombre"], persona["organizacion"])
-            tipos = {f["tipo"] for f in persona["fuentes"]} | {
-                c["fuente"] for c in chequeo["coincidencias"]
-            }
-            for c in chequeo["coincidencias"]:
-                if c.get("url") and c["fuente"] not in {f["tipo"] for f in persona["fuentes"]}:
-                    persona["fuentes"].append({"tipo": c["fuente"], "url": c["url"]})
-            persona["nivel_evidencia"] = nivel_evidencia(
-                len(tipos), bool(persona["organizacion"])
+def _persona_desde_perfil(p: dict, perfil_buscado: str) -> dict:
+    titulo = p.get("titulo") or p.get("cargo") or ""
+    por_que = (
+        f"Su perfil público dice «{titulo}»." if titulo else "Aparece en la búsqueda de perfiles."
+    )
+    return {
+        "nombre": p.get("nombre", ""),
+        "cargo": p.get("cargo", ""),
+        "organizacion": p.get("organizacion", ""),
+        "pais": "",
+        "por_que": f"{por_que} Salió buscando: {perfil_buscado}.",
+        "perfil": p.get("url", ""),
+        "nivel_evidencia": nivel_evidencia(1, bool(p.get("organizacion"))),
+        "fuentes": [{"tipo": "Perfil público (buscador)", "url": p.get("url", "")}],
+    }
+
+
+def buscar_personas(
+    perfil: str, limite: int = 10, perfiles: list[str] | None = None, terminos: str = ""
+) -> dict:
+    """La herramienta principal: devuelve una lista corta de personas para un perfil.
+
+    Junta tres vías: perfiles públicos indexados por el buscador, autores de papers
+    sobre el tema y emisores de filings de la SEC. Devuelve nombres, no un dataset.
+    """
+    errores: list[dict] = []
+    personas: list[dict] = []
+
+    if perfiles:
+        # Lista de URLs ya encontradas (por el buscador o a mano): se usan tal cual.
+        for url in perfiles[:limite]:
+            personas.append(
+                {
+                    "nombre": "",
+                    "cargo": "",
+                    "organizacion": "",
+                    "pais": "",
+                    "por_que": f"Perfil aportado para la búsqueda: {perfil}.",
+                    "perfil": url,
+                    "nivel_evidencia": "baja",
+                    "fuentes": [{"tipo": "Perfil aportado", "url": url}],
+                }
             )
-            persona["verificacion"] = {
-                "nivel": chequeo["nivel_evidencia"],
-                "fuentes": chequeo["fuentes_consultadas"],
+    else:
+        try:
+            gente = fuentes.perfiles(perfil, limite)
+        except FuenteError as e:
+            gente = []
+            errores.append({"fuente": e.fuente, "motivo": e.motivo})
+        for p in gente:
+            if p.get("nombre"):
+                personas.append(_persona_desde_perfil(p, perfil))
+
+    consulta_fuentes = terminos or perfil
+    autores = buscar_autores(consulta_fuentes, limite=limite)
+    errores += autores["errores"]
+    vistos = {normalizar(p["nombre"]) for p in personas if p["nombre"]}
+    for a in autores["personas"]:
+        if normalizar(a["nombre"]) in vistos:
+            for p in personas:
+                if normalizar(p["nombre"]) == normalizar(a["nombre"]):
+                    p["fuentes"] += a["fuentes"]
+                    p["organizacion"] = p["organizacion"] or a["organizacion"]
+                    p["pais"] = p["pais"] or a["pais"]
+                    p["nivel_evidencia"] = nivel_evidencia(
+                        len({f["tipo"] for f in p["fuentes"]}), bool(p["organizacion"])
+                    )
+            continue
+        vistos.add(normalizar(a["nombre"]))
+        trabajo = a["trabajos"][0]["titulo"] if a["trabajos"] else ""
+        personas.append(
+            {
+                "nombre": a["nombre"],
+                "cargo": "",
+                "organizacion": a["organizacion"],
+                "pais": a["pais"],
+                "por_que": f"Publica sobre el tema: «{trabajo}»." if trabajo else "Publica sobre el tema.",
+                "perfil": "",
+                "nivel_evidencia": a["nivel_evidencia"],
+                "fuentes": a["fuentes"],
             }
+        )
 
-    organizaciones = []
-    vistos = set()
-    for nombre in deals["emisores"] + [p["organizacion"] for p in personas if p["organizacion"]]:
-        for parte in nombre.split(";"):
-            parte = parte.strip()
-            if parte and parte not in vistos:
-                vistos.add(parte)
-                organizaciones.append(parte)
+    deals = buscar_deals(consulta_fuentes, None, limite=limite)
+    errores += deals["errores"]
 
-    errores = autores["errores"] + deals["errores"]
+    orden = {"alta": 0, "media": 1, "baja": 2, "sin-verificar": 3}
+    personas.sort(key=lambda x: (orden[x["nivel_evidencia"]], 0 if x["perfil"] else 1))
+    personas = personas[: max(1, limite)]
+
     return {
         "perfil": perfil,
-        "generado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "total": len(personas),
         "personas": personas,
-        "organizaciones": organizaciones[:20],
-        "comites": comites["fuentes"],
-        "resumen": {
-            "personas": len(personas),
-            "con_evidencia_alta": sum(1 for p in personas if p["nivel_evidencia"] == "alta"),
-            "organizaciones": len(organizaciones),
-            "fuentes_consultadas": sorted({e["fuente"] for e in errores} | {"Crossref", "OpenAlex", "Semantic Scholar", "SEC EDGAR", "catálogo"}),
-        },
+        "emisores": deals["emisores"][:10],
+        "comites": buscar_comites(perfil, 3)["fuentes"],
         "errores": errores,
-        "como_leerlo": "Cada nombre trae el nivel de evidencia y las URLs que lo respaldan. "
-        "Alta: dos fuentes independientes con organización. Media: una. Baja: solo el nombre. "
+        "resumen": (
+            f"{len(personas)} personas. "
+            f"{sum(1 for p in personas if p['perfil'])} con perfil público. "
+            f"{len(deals['emisores'])} organizaciones en filings."
+        ),
+        "como_leerlo": "Cada nombre trae por qué encaja, su perfil público cuando existe y las fuentes. "
+        "Sin perfil significa que se encontró por otra vía (paper o filing), no que no tenga LinkedIn. "
         "Lo que no se pudo consultar está en 'errores' y no se rellenó.",
     }
