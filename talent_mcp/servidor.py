@@ -90,26 +90,41 @@ HERRAMIENTAS = [
         },
     },
     {
-        "name": "construir_mapa",
+        "name": "buscar_personas",
         "description": (
-            "Combina búsqueda de autores, deals, comités y verificación en un mapa de talento "
-            "para un perfil, con el nivel de evidencia de cada nombre y todas las URLs. "
-            "Ejemplo: 'alguien que estructura deuda ABS contra contratos de compute'."
+            "LA HERRAMIENTA PRINCIPAL. Recibe lo que buscás («gente que estructuraba deuda para "
+            "data centers», «experto en transformadores en Brasil») y devuelve una lista corta de "
+            "personas: nombre, cargo, organización, país, por qué encaja y el link a su perfil público. "
+            "Junta perfiles indexados por el buscador, autores de papers y emisores de filings."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "perfil": {"type": "string"},
+                "perfil": {"type": "string", "description": "El puesto o perfil buscado, en tus palabras."},
                 "limite": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10},
-                "verificar": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 10,
-                    "default": 0,
-                    "description": "Cuántos de los primeros nombres re-verificar (más lento).",
+                "perfiles": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Opcional: URLs de perfiles ya encontradas, para saltar la búsqueda.",
                 },
             },
             "required": ["perfil"],
+        },
+    },
+    {
+        "name": "buscar_perfiles",
+        "description": (
+            "Solo la pata de perfiles: devuelve los perfiles públicos de LinkedIn que el buscador "
+            "tiene indexados para una consulta, con el título tal cual (de ahí salen nombre, cargo "
+            "y empresa). No entra a LinkedIn ni usa sesión."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "consulta": {"type": "string"},
+                "limite": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10},
+            },
+            "required": ["consulta"],
         },
     },
 ]
@@ -119,7 +134,8 @@ DESPACHO = {
     "buscar_deals": herramientas.buscar_deals,
     "buscar_comites": herramientas.buscar_comites,
     "verificar_persona": herramientas.verificar_persona,
-    "construir_mapa": herramientas.construir_mapa,
+    "buscar_personas": herramientas.buscar_personas,
+    "buscar_perfiles": herramientas.buscar_perfiles,
 }
 
 
@@ -153,8 +169,9 @@ def manejar(peticion: dict) -> dict | None:
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": "talent-mcp", "version": VERSION},
                 "instructions": (
-                    "Buscador de talento especializado sobre fuentes abiertas. Empezá por "
-                    "construir_mapa(perfil) y después verificar_persona(nombre) para el que te interese."
+                    "Buscador de gente. Empezá por buscar_personas(perfil): devuelve una lista "
+                    "corta con nombre, cargo, organización y perfil. Después verificar_persona(nombre) "
+                    "para el que te interese."
                 ),
             },
         }
