@@ -39,6 +39,7 @@ class Base(unittest.TestCase):
             "edgar_buscar": fuentes.edgar_buscar,
             "orcid_buscar": fuentes.orcid_buscar,
             "wikidata_buscar": fuentes.wikidata_buscar,
+            "perfiles": fuentes.perfiles,
         }
 
     def tearDown(self):
@@ -150,33 +151,44 @@ class TestVerificar(Base):
         self.assertEqual(salida["coincidencias"], [])
 
 
-class TestMapa(Base):
-    def test_mapa_combina_y_cuenta(self):
-        original_autores = herramientas.buscar_autores
-        original_deals = herramientas.buscar_deals
-        herramientas.buscar_autores = lambda perfil, limite=10, desde=None: {
-            "consulta": perfil,
-            "total": 1,
-            "personas": [
-                {"nombre": "Ana Pérez", "organizacion": "UN", "pais": "AR", "orcid": "",
-                 "nivel_evidencia": "media", "fuentes": [{"tipo": "Crossref", "url": "https://doi.org/1"}],
-                 "trabajos": []}
-            ],
-            "fuentes_consultadas": ["Crossref"],
-            "errores": [],
-        }
-        herramientas.buscar_deals = lambda consulta, formularios=None, limite=10: {
-            "consulta": consulta, "total": 1, "emisores": ["Aligned Data Centers"],
-            "deals": [], "errores": [],
-        }
+class TestBuscarPersonas(Base):
+    def test_lista_corta_con_perfil(self):
+        fuentes.perfiles = lambda consulta, limite=10, motor=None: [
+            {"nombre": "Ana Pérez", "cargo": "Head of Capital Markets", "organizacion": "ACME",
+             "titulo": "Ana Pérez - Head of Capital Markets - ACME - LinkedIn",
+             "url": "https://www.linkedin.com/in/ana-perez", "snippet": "", "fuente": "Buscador"}
+        ]
+        fuentes.crossref_autores = lambda q, limite=10, desde=None, campo="bibliographic": []
+        fuentes.openalex_autores = lambda q, limite=10: []
+        fuentes.semanticscholar_autores = lambda q, limite=10: []
+        fuentes.edgar_buscar = lambda q, formularios=None, limite=10: []
         try:
-            salida = herramientas.construir_mapa("transformadores", limite=3)
+            salida = herramientas.buscar_personas("deuda para data centers", limite=5)
         finally:
-            herramientas.buscar_autores = original_autores
-            herramientas.buscar_deals = original_deals
-        self.assertEqual(salida["resumen"]["personas"], 1)
-        self.assertIn("Aligned Data Centers", salida["organizaciones"])
-        self.assertTrue(salida["comites"])
+            fuentes.perfiles = self._originales["perfiles"]
+        self.assertEqual(salida["total"], 1)
+        persona = salida["personas"][0]
+        self.assertEqual(persona["nombre"], "Ana Pérez")
+        self.assertEqual(persona["perfil"], "https://www.linkedin.com/in/ana-perez")
+        self.assertIn("deuda para data centers", persona["por_que"])
+
+    def test_si_el_buscador_bloquea_sigue_con_papers(self):
+        fuentes.perfiles = lambda consulta, limite=10, motor=None: (_ for _ in ()).throw(
+            FuenteError("DuckDuckGo", "HTTP 403: bloquea servidores")
+        )
+        fuentes.crossref_autores = lambda q, limite=10, desde=None, campo="bibliographic": [
+            aparicion("Stefan Tenbohlen", "University of Stuttgart")
+        ]
+        fuentes.openalex_autores = lambda q, limite=10: []
+        fuentes.semanticscholar_autores = lambda q, limite=10: []
+        fuentes.edgar_buscar = lambda q, formularios=None, limite=10: []
+        try:
+            salida = herramientas.buscar_personas("transformadores", limite=5)
+        finally:
+            fuentes.perfiles = self._originales["perfiles"]
+        self.assertEqual(salida["total"], 1)
+        self.assertEqual(salida["personas"][0]["nombre"], "Stefan Tenbohlen")
+        self.assertTrue(any("DuckDuckGo" in e["fuente"] for e in salida["errores"]))
 
 
 class TestProtocolo(unittest.TestCase):
@@ -198,7 +210,8 @@ class TestProtocolo(unittest.TestCase):
         nombres = [t["name"] for t in lineas[1]["result"]["tools"]]
         self.assertEqual(
             nombres,
-            ["buscar_autores", "buscar_deals", "buscar_comites", "verificar_persona", "construir_mapa"],
+            ["buscar_autores", "buscar_deals", "buscar_comites", "verificar_persona",
+             "buscar_personas", "buscar_perfiles"],
         )
         for herramienta in lineas[1]["result"]["tools"]:
             self.assertIn("inputSchema", herramienta)
