@@ -2,7 +2,7 @@
 
 Terms sent to the sources: `power transformer ageing Brazil` · country: `BR`
 
-Run on 2026-12-21 13:59 UTC with talent-mcp 0.2.0. Legs: literature, public profiles.
+Run on 2026-12-21 21:55 UTC with talent-mcp 0.2.0. Legs: literature, public profiles.
 
 **10 people. 0 with a public profile. 0 organizations in filings.**
 

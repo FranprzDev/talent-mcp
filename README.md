@@ -84,10 +84,10 @@ And a query about money, where the names come from SEC filings instead of papers
 ```
 1. **Hari Ravichandran**, President and Chief Executive Officer at Endurance International
    Why: Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.
-   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
+   Evidence: medium · score 0.45 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
 2. **Rachel Stack**, Chief Financial Officer at Cologix US
    Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.
-   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
+   Evidence: medium · score 0.45 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
 ```
 
 ## Where the names come from
@@ -103,9 +103,10 @@ Four legs, each with its own evidence, all open and keyless:
 
 - **The subject has to be there.** A person from literature has to match the first two subject words of the query ("power transformer", "data center"). A paper about securitization is not a paper about data centers.
 - **Or the organization has to be the one the query points at.** Someone who signed the ABS filing of a data-center company answers "who structures data center debt" even if their own record never repeats the words.
-- **Ranking** is the share of the query's words a person's record covers, plus whether their organization is an anchor from the filings, plus the country when the query names one, plus whether a second source confirms them.
+- **Ranking** is the share of the query's words a person's record covers, plus whether their organization is an anchor from the filings, plus the country when the query names one, plus whether the person's own record names the role the query asked for ("engineers", "founders"), plus whether a second source confirms them.
 - **Diversity**: at most `max_per_org` people from the same organization (2 by default), so one lab or one company cannot fill the list.
-- **Deduplication** merges the same person across sources, including an abbreviated byline ("H. Schau" and "Hermann Schau" are one person when the company agrees), and keeps every source that backs them.
+- **The country is read as whole words.** "New Mexico" is a US state, not Mexico; when a source gives no country code, the affiliation is read instead ("Universidad de Chile" is Chile).
+- **Deduplication** merges the same person across sources, including an abbreviated byline ("H. Schau" and "Hermann Schau" are one person when the company agrees) and the same full name on the same document (two sources write one affiliation in different words), and keeps every source that backs them.
 - **No padding.** If nothing clears the bar, the tool returns an empty list with a `warning` and the reason, instead of filling the space.
 
 Evidence levels: `high` (two independent sources confirm the organization), `medium` (one), `low` (identity only, may be a namesake), `unverified` (nothing).
@@ -116,9 +117,9 @@ Three reference queries, run against the live sources, with the raw output kept 
 
 | query | before | after |
 | --- | --- | --- |
-| data center debt | 1 person, off-topic | 6 people, 5 with a title, from the filings of data-center companies |
+| data center debt | 1 person, off-topic | 6 people, 3 with a title, from the filings of data-center companies |
 | transformer experts in Brazil | 10 people, **0 in Brazil** | 10 people, **10 in Brazil**, 7 organizations |
-| AI engineers in Argentine fintechs | 10 people, **0 in Argentina** | 10 people, **10 in Argentina**, 7 with a public profile |
+| AI engineers in Argentine fintechs | 10 people, **0 in Argentina** | 10 people, **10 in Argentina**, 4 with a public profile |
 
 Reproduce them:
 
@@ -163,7 +164,7 @@ This matters, and it is in the code, not only here:
 python3 -m unittest discover -s tests -v
 ```
 
-26 tests, no network: query parsing, country handling, merging of abbreviated names, the diversity cap, the subject gate, signature-block parsing, the MCP handshake.
+31 tests, no network: query parsing, country handling, merging of abbreviated names, the diversity cap, the subject gate, signature-block parsing, the MCP handshake.
 
 ## Structure
 
