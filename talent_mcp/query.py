@@ -116,15 +116,40 @@ def words(text: str) -> list[str]:
     return [singular(w) for w in normalize(text).split() if len(w) > 2 and w not in STOPWORDS]
 
 
-def detect_country(text: str) -> str | None:
-    """First country named in the text, as an ISO alpha-2 code."""
-    padded = f" {normalize(text)} "
-    for code, (_english, aliases) in COUNTRIES.items():
-        for alias in aliases:
-            needle = f" {normalize(alias)} "
-            if needle in padded:
+# Phrases that contain a country name without naming that country. "New
+# Mexico" is the one that shows up in affiliations: a US national laboratory in
+# Albuquerque is not a Mexican institution.
+COUNTRY_FALSE_FRIENDS = ("new mexico",)
+
+
+def _country_words(text: str) -> str:
+    """Normalized text with the phrases that only look like a country removed."""
+    flat = normalize(text)
+    for phrase in COUNTRY_FALSE_FRIENDS:
+        flat = re.sub(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", " ", flat)
+    return f" {flat} "
+
+
+def country_from_text(text: str) -> str | None:
+    """The country whose name appears as whole words in the text, if any.
+
+    Whole words matter: a substring test reads "New Mexico" as Mexico and
+    "Argentine" as Argentina only by accident. The name of the country and the
+    aliases a person would type are both accepted, in any of the languages the
+    table carries.
+    """
+    padded = _country_words(text)
+    for code, (english, aliases) in COUNTRIES.items():
+        for alias in (english, *aliases):
+            needle = normalize(alias)
+            if needle and re.search(r"(?<![a-z])" + re.escape(needle) + r"(?![a-z])", padded):
                 return code
     return None
+
+
+def detect_country(text: str) -> str | None:
+    """First country named in the text, as an ISO alpha-2 code."""
+    return country_from_text(text)
 
 
 def country_name(code: str | None) -> str:
@@ -144,6 +169,7 @@ class Query:
     core_phrase: list[str] = field(default_factory=list)
     phrases: list[str] = field(default_factory=list)
     country: str | None = None
+    roles: set[str] = field(default_factory=set)
     wants_engineers: bool = False
     wants_organizations: bool = False
 
@@ -180,6 +206,13 @@ def parse(text: str, terms: str = "", country: str | None = None) -> Query:
         if len(pair[0]) > 2 and len(pair[1]) > 2 and pair[0] not in STOPWORDS and pair[1] not in STOPWORDS
     ]
     tokens_all = set(normalize(both).split())
+    # The role the query asks for ("engineers", "founders", "CEOs"), folded to
+    # the form the candidate text is compared in.
+    roles = {
+        word
+        for word in tokens_all | set(words(both))
+        if word in ENGINEERING_HINTS or word in FINANCE_HINTS
+    }
     return Query(
         text=text,
         terms=terms,
@@ -188,6 +221,7 @@ def parse(text: str, terms: str = "", country: str | None = None) -> Query:
         core_phrase=keywords[:2],
         phrases=phrases,
         country=found,
+        roles=roles,
         wants_engineers=bool(ENGINEERING_HINTS & tokens_all),
         wants_organizations=bool(FINANCE_HINTS & tokens_all),
     )

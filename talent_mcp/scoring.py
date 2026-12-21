@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .query import Query, normalize, singular, words
+from .query import ENGINEERING_HINTS, FINANCE_HINTS, Query, normalize, singular, words
 
 EVIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "unverified": 3}
 
@@ -62,18 +62,38 @@ def _name_key(name: str) -> tuple[str, str]:
     return (parts[-1], parts[0][:1])
 
 
+def _source_key(url: str) -> str:
+    """A URL reduced to the part that identifies the record (a DOI, a page)."""
+    flat = (url or "").strip().lower()
+    flat = flat.split("://", 1)[-1]
+    for prefix in ("doi.org/", "dx.doi.org/", "www.", "doi:"):
+        if flat.startswith(prefix):
+            flat = flat[len(prefix):]
+    return flat.rstrip("/")
+
+
+def _shared_source(left: Candidate, right: Candidate) -> bool:
+    left_urls = {_source_key(s.get("url", "")) for s in left.sources} - {""}
+    right_urls = {_source_key(s.get("url", "")) for s in right.sources} - {""}
+    return bool(left_urls & right_urls)
+
+
 def same_person(left: Candidate, right: Candidate) -> bool:
     """Same name, and nothing that proves otherwise.
 
     A shared surname and first initial is not enough on its own: two different
     "J. Silva" at different companies are kept apart unless one of them has no
-    company to disagree with.
+    company to disagree with. The same document naming the same full name is
+    the exception: two sources describe one affiliation in different words, and
+    the person is the same one.
     """
     left_key, right_key = _name_key(left.name), _name_key(right.name)
     if not left_key[0] or left_key != right_key:
         return False
     if left.organization and right.organization:
-        return _same_org(left.organization, right.organization)
+        if _same_org(left.organization, right.organization):
+            return True
+        return normalize(left.name) == normalize(right.name) and _shared_source(left, right)
     return True
 
 
@@ -140,6 +160,26 @@ def relevance_of(candidate: Candidate, query: Query) -> float:
     return score
 
 
+def _text_words(text: str) -> set[str]:
+    """Every form of the text's words: folded plurals and the words as written."""
+    return set(words(text)) | set(normalize(text).split())
+
+
+def _role_hit(candidate: Candidate, query: Query) -> bool:
+    """The query asks for a kind of role and the person's record says that role.
+
+    Matched by family, not by word: a query in Spanish asking for "ingenieros"
+    and a profile that says "Machine Learning Engineer" are talking about the
+    same job.
+    """
+    if not query.roles:
+        return False
+    text = _text_words(candidate.text_topical())
+    if query.roles & ENGINEERING_HINTS and text & ENGINEERING_HINTS:
+        return True
+    return bool(query.roles & FINANCE_HINTS and text & FINANCE_HINTS)
+
+
 def score_candidate(candidate: Candidate, query: Query, anchors: set[str]) -> None:
     """Set `relevance` and `score` on the candidate, in place."""
     relevance = relevance_of(candidate, query)
@@ -158,14 +198,22 @@ def score_candidate(candidate: Candidate, query: Query, anchors: set[str]) -> No
     country_hit = 1.0 if (query.country and candidate.country == query.country) else 0.0
     evidence = 1.0 if len({s.get("kind") for s in candidate.sources}) >= 2 else 0.0
     has_title = 1.0 if candidate.title else 0.0
+    # The query asked for a role ("engineers", "founders") and the person's own
+    # record says that role: that is worth more than a researcher who only
+    # shares the country with them.
+    role_hit = 1.0 if _role_hit(candidate, query) else 0.0
 
     candidate.relevance = round(max(relevance, topical), 3)
     candidate.score = round(
-        0.45 * candidate.relevance
-        + 0.30 * anchor_hit
-        + 0.15 * country_hit
-        + 0.05 * evidence
-        + 0.05 * has_title,
+        min(
+            1.0,
+            0.45 * candidate.relevance
+            + 0.30 * anchor_hit
+            + 0.15 * country_hit
+            + 0.05 * evidence
+            + 0.05 * has_title
+            + 0.10 * role_hit,
+        ),
         3,
     )
 

@@ -36,15 +36,34 @@ def _error(source: str, reason: str) -> dict:
 
 
 def _in_country(row: dict, q: Query) -> bool:
-    """Keep a literature row only if it belongs to the country the query names."""
+    """Keep a literature row only if it belongs to the country the query names.
+
+    The affiliation is the fallback when the source gives no country code, and
+    it is read as whole words: "New Mexico" is a US state, not Mexico.
+    """
     if not q.country:
         return True
     if row.get("country"):
         return row["country"] == q.country
-    organization = query_module.normalize(row.get("organization", ""))
-    names = {query_module.normalize(q.country_name)}
-    names |= {query_module.normalize(alias) for alias in query_module.COUNTRIES.get(q.country, ("", ()))[1]}
-    return any(name and name in organization for name in names)
+    return query_module.country_from_text(row.get("organization", "")) == q.country
+
+
+def _row_country(row: dict) -> str:
+    """The country a source gave, or the one its affiliation names."""
+    return row.get("country") or query_module.country_from_text(row.get("organization", ""))
+
+
+def _is_a_person_name(row: dict) -> bool:
+    """GitHub returns a display name only when the user set one.
+
+    Without it there is nothing to return but the login, and a login
+    ("sergei-blockchain", "alejo") is not the name of a person, which is what
+    this tool promises.
+    """
+    name = (row.get("name") or "").strip()
+    if not name:
+        return False
+    return name.lower() != (row.get("login") or "").strip().lower()
 
 
 def _filing_term(q: Query) -> str:
@@ -171,7 +190,7 @@ def search_people(
                     Candidate(
                         name=row["name"],
                         organization=row["organization"],
-                        country=row["country"],
+                        country=_row_country(row),
                         topics=[row["work"]] if row["work"] else [],
                         sources=[{"kind": "OpenAlex", "url": row["url"]}],
                         via="literature",
@@ -190,7 +209,7 @@ def search_people(
                     Candidate(
                         name=row["name"],
                         organization=row["organization"],
-                        country="",
+                        country=_row_country(row),
                         topics=[row["work"]] if row["work"] else [],
                         sources=[{"kind": "Crossref", "url": row["url"]}],
                         via="literature",
@@ -259,6 +278,8 @@ def search_people(
                 for row in sources.github_users(
                     _engineer_term(q), q.country_name, limit=8
                 ):
+                    if not _is_a_person_name(row):
+                        continue
                     candidates.append(
                         Candidate(
                             name=row["name"],
