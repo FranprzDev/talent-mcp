@@ -1,0 +1,234 @@
+{
+ "query": "expertos en transformadores de potencia en Brasil",
+ "ran_at": "2026-12-21 13:59 UTC",
+ "version": "0.2.0",
+ "seconds": 1.0,
+ "metrics": {
+  "total": 10,
+  "distinct_organizations": 7,
+  "largest_org_share": 0.2,
+  "duplicate_names": 0,
+  "with_public_profile": 0,
+  "on_topic_share": 1.0,
+  "median_score": 0.518
+ },
+ "result": {
+  "query": "expertos en transformadores de potencia en Brasil",
+  "terms": "power transformer ageing Brazil",
+  "country": "BR",
+  "keywords": [
+   "power",
+   "transformer",
+   "ageing"
+  ],
+  "total": 10,
+  "people": [
+   {
+    "name": "Humberto de Alencar Pizza da Silva",
+    "title": "",
+    "organization": "Universidade de São Paulo",
+    "country": "BR",
+    "why": "Publishes on «Noninvasive ageing assessment by means of polarization and depolarization currents analysis and its correlation with moisture content for power transformer life management» at Universidade de São Paulo.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.6,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1109/tdc.2004.1432449"
+     },
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.12988/jite.2016.6717"
+     }
+    ]
+   },
+   {
+    "name": "Welson Bassi",
+    "title": "",
+    "organization": "Universidade de São Paulo",
+    "country": "BR",
+    "why": "Publishes on «Noninvasive ageing assessment by means of polarization and depolarization currents analysis and its correlation with moisture content for power transformer life management» at Universidade de São Paulo.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.6,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1109/tdc.2004.1432449"
+     }
+    ]
+   },
+   {
+    "name": "Leonardo Hautrive Medeiros",
+    "title": "",
+    "organization": "Universidade Federal de Santa Maria",
+    "country": "BR",
+    "why": "Publishes on «Electromagnetic–Structural Finite Element Analysis of Copper and Aluminum Windings in Power Transformers under Short-Circuit Conditions» at Universidade Federal de Santa Maria.",
+    "profile": "",
+    "evidence": "high",
+    "score": 0.568,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.3390/en17163994"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc58810.2023.10322624"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc63090.2024.10747442"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc58810.2023.10322619"
+     }
+    ]
+   },
+   {
+    "name": "Vitor Cristiano Bender",
+    "title": "",
+    "organization": "Universidade Federal de Santa Maria",
+    "country": "BR",
+    "why": "Publishes on «Electromagnetic–Structural Finite Element Analysis of Copper and Aluminum Windings in Power Transformers under Short-Circuit Conditions» at Universidade Federal de Santa Maria.",
+    "profile": "",
+    "evidence": "high",
+    "score": 0.568,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.3390/en17163994"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc58810.2023.10322624"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc63090.2024.10747442"
+     },
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/sepoc58810.2023.10322619"
+     }
+    ]
+   },
+   {
+    "name": "Nadia Nedjah",
+    "title": "",
+    "organization": "Universidade do Estado do Rio de Janeiro",
+    "country": "BR",
+    "why": "Publishes on «Sustainable maintenance of power transformers using computational intelligence» at Universidade do Estado do Rio de Janeiro.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1016/j.stae.2022.100001"
+     }
+    ]
+   },
+   {
+    "name": "Luiza de Macedo Mourelle",
+    "title": "",
+    "organization": "Universidade do Estado do Rio de Janeiro",
+    "country": "BR",
+    "why": "Publishes on «Sustainable maintenance of power transformers using computational intelligence» at Universidade do Estado do Rio de Janeiro.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1016/j.stae.2022.100001"
+     }
+    ]
+   },
+   {
+    "name": "Ramon Alves dos Santos",
+    "title": "",
+    "organization": "Faculdades Dom Bosco, Volta Redonda, Rio de Janeiro, RJ, Brazil",
+    "country": "BR",
+    "why": "Publishes on «Sustainable maintenance of power transformers using computational intelligence» at Faculdades Dom Bosco, Volta Redonda, Rio de Janeiro, RJ, Brazil.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1016/j.stae.2022.100001"
+     }
+    ]
+   },
+   {
+    "name": "Leonardo T. B. Santos",
+    "title": "",
+    "organization": "Research Center of Electric Energy, Rio de Janeiro, RJ Brazil",
+    "country": "BR",
+    "why": "Publishes on «Sustainable maintenance of power transformers using computational intelligence» at Research Center of Electric Energy, Rio de Janeiro, RJ Brazil.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1016/j.stae.2022.100001"
+     }
+    ]
+   },
+   {
+    "name": "Barbara C. X. C. Aguiar",
+    "title": "",
+    "organization": "Universidade Federal do Paraná",
+    "country": "BR",
+    "why": "Publishes on «Investigation of greatness that impact on power transformer useful life» at Universidade Federal do Paraná.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.12988/jite.2016.6717"
+     }
+    ]
+   },
+   {
+    "name": "Antonio M. Corvo",
+    "title": "",
+    "organization": "CTEEP, Companhia de Transmissão de Energía Elétrica Paulista, Rua Casa do Ator, 1.155-04546-004, Villa Olimpica, São Pablo, Brazil",
+    "country": "BR",
+    "why": "Publishes on «Expert system for the assessment of power transformer insulation condition based on type-2 fuzzy logic systems» at CTEEP, Companhia de Transmissão de Energía Elétrica Paulista, Rua Casa do Ator, 1.155-04546-004, Villa Olimpica, São Pablo, Brazil.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "OpenAlex",
+      "url": "https://doi.org/10.1016/j.eswa.2010.12.153"
+     }
+    ]
+   }
+  ],
+  "organizations": [],
+  "registries": [],
+  "legs": [
+   "literature",
+   "public profiles"
+  ],
+  "errors": [
+   {
+    "source": "DuckDuckGo",
+    "reason": "no results in the page. Search engines usually block requests from servers; run the MCP from a normal connection or set TALENT_MCP_SEARCH_CMD."
+   }
+  ],
+  "summary": "10 people. 0 with a public profile. 0 organizations in filings.",
+  "dropped": {
+   "off_topic": 50,
+   "same_organization": 4
+  },
+  "how_to_read": "Each name says where it comes from and why it fits. No profile link means the person was found through a paper, a filing or a registry, not that they lack a profile. Whatever could not be checked is in 'errors' and was not filled in."
+ }
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "slug": "01-data-center-debt",
+  "total": 6,
+  "distinct_organizations": 5,
+  "largest_org_share": 0.333,
+  "duplicate_names": 0,
+  "with_public_profile": 0,
+  "on_topic_share": 0.833,
+  "median_score": 0.325,
+  "seconds": 19.2
+ },
+ {
+  "slug": "02-transformer-experts-brazil",
+  "total": 10,
+  "distinct_organizations": 7,
+  "largest_org_share": 0.2,
+  "duplicate_names": 0,
+  "with_public_profile": 0,
+  "on_topic_share": 1.0,
+  "median_score": 0.518,
+  "seconds": 1.0
+ },
+ {
+  "slug": "03-ai-engineers-argentina",
+  "total": 10,
+  "distinct_organizations": 4,
+  "largest_org_share": 0.1,
+  "duplicate_names": 0,
+  "with_public_profile": 7,
+  "on_topic_share": 1.0,
+  "median_score": 0.518,
+  "seconds": 1.0
+ }
+]

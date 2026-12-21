@@ -1,0 +1,222 @@
+{
+ "query": "gente que estructura deuda para data centers",
+ "ran_at": "2026-12-21 13:59 UTC",
+ "version": "0.2.0",
+ "seconds": 19.2,
+ "metrics": {
+  "total": 6,
+  "distinct_organizations": 5,
+  "largest_org_share": 0.333,
+  "duplicate_names": 0,
+  "with_public_profile": 0,
+  "on_topic_share": 0.833,
+  "median_score": 0.325
+ },
+ "result": {
+  "query": "gente que estructura deuda para data centers",
+  "terms": "data center asset backed securities securitization",
+  "country": "",
+  "keywords": [
+   "data",
+   "center",
+   "asset",
+   "backed",
+   "security",
+   "securitization"
+  ],
+  "total": 6,
+  "people": [
+   {
+    "name": "Hari Ravichandran",
+    "title": "President and Chief Executive Officer",
+    "organization": "Endurance International",
+    "country": "",
+    "why": "Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.35,
+    "sources": [
+     {
+      "kind": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt"
+     }
+    ]
+   },
+   {
+    "name": "Rachel Stack",
+    "title": "Chief Financial Officer",
+    "organization": "Cologix US",
+    "country": "",
+    "why": "Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.35,
+    "sources": [
+     {
+      "kind": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt"
+     }
+    ]
+   },
+   {
+    "name": "Huapeng Wu",
+    "title": "Director and Chief Executive Officer",
+    "organization": "Chindata",
+    "country": "",
+    "why": "Signed the 6-K filing of Chindata as Director and Chief Executive Officer: the person accountable for that document.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.35,
+    "sources": [
+     {
+      "kind": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1807192/000119312523034103/0001193125-23-034103.txt"
+     }
+    ]
+   },
+   {
+    "name": "Roy Zanatta",
+    "title": "",
+    "organization": "CYBERNET INTERNET SERVICES INTERNATIONAL",
+    "country": "",
+    "why": "Signed the 8-K filing of CYBERNET INTERNET SERVICES INTERNATIONAL as an officer: the person accountable for that document.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.3,
+    "sources": [
+     {
+      "kind": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070658/000107065802000025/0001070658-02-000025.txt"
+     }
+    ]
+   },
+   {
+    "name": "Tivanka Ellawala",
+    "title": "",
+    "organization": "Endurance International",
+    "country": "",
+    "why": "Signed the DRS filing of Endurance International as an officer: the person accountable for that document.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.3,
+    "sources": [
+     {
+      "kind": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt"
+     }
+    ]
+   },
+   {
+    "name": "Fabrice Coquio",
+    "title": "",
+    "organization": "Digital Realty Trust",
+    "country": "",
+    "why": "Wikidata lists them at Digital Realty Trust, with no role recorded.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.3,
+    "sources": [
+     {
+      "kind": "Wikidata",
+      "url": "http://www.wikidata.org/entity/Q48452538"
+     }
+    ]
+   }
+  ],
+  "organizations": [
+   "QumulusAI",
+   "CYBERNET INTERNET SERVICES INTERNATIONAL",
+   "Endurance International",
+   "EQUINIX",
+   "Digital Realty",
+   "VNET",
+   "Cologix US",
+   "Chindata",
+   "NetApp",
+   "GOOD WORKS ACQUISITION"
+  ],
+  "registries": [
+   {
+    "id": "fitch",
+    "name": "Fitch Ratings — structured finance presales",
+    "type": "documents",
+    "organization": "Fitch Ratings",
+    "country": "US",
+    "url": "https://www.fitchratings.com/",
+    "publishes": "Data center ABS presales with co-issuers, servicer, trustee and the placing banks (co-structuring advisor, lead left bookrunner).",
+    "how_to_look_up": "Public search by Structured Finance sector.",
+    "keywords": [
+     "abs",
+     "presale",
+     "structured finance",
+     "data center",
+     "bookrunner"
+    ],
+    "matches": [
+     "center",
+     "data"
+    ]
+   },
+   {
+    "id": "kbra",
+    "name": "KBRA — data center ABS presale reports",
+    "type": "documents",
+    "organization": "Kroll Bond Rating Agency",
+    "country": "US",
+    "url": "https://www.kbra.com/",
+    "publishes": "Presale reports with issuer, manager, servicer, trustee, deal size and structure. The rating announcement is public; the full report needs a subscription.",
+    "how_to_look_up": "Public publication search by sector (ABS / Data Centers).",
+    "keywords": [
+     "abs",
+     "data center",
+     "presale",
+     "ratings",
+     "debt",
+     "issuer"
+    ],
+    "matches": [
+     "center",
+     "data"
+    ]
+   },
+   {
+    "id": "spglobal-ratings",
+    "name": "S&P Global Ratings — presales",
+    "type": "documents",
+    "organization": "S&P Global",
+    "country": "US",
+    "url": "https://www.spglobal.com/ratings/en/",
+    "publishes": "Presale reports for data center revenue notes with issuer, manager, servicer, trustee and the bank that structures and places the deal.",
+    "how_to_look_up": "Public ratings search; ABS presales are readable without a key.",
+    "keywords": [
+     "abs",
+     "presale",
+     "ratings",
+     "data center",
+     "structuring advisor"
+    ],
+    "matches": [
+     "center",
+     "data"
+    ]
+   }
+  ],
+  "legs": [
+   "literature",
+   "filings & executives",
+   "public profiles"
+  ],
+  "errors": [
+   {
+    "source": "DuckDuckGo",
+    "reason": "no results in the page. Search engines usually block requests from servers; run the MCP from a normal connection or set TALENT_MCP_SEARCH_CMD."
+   }
+  ],
+  "summary": "6 people. 0 with a public profile. 12 organizations in filings.",
+  "dropped": {
+   "off_topic": 49,
+   "same_organization": 0
+  },
+  "how_to_read": "Each name says where it comes from and why it fits. No profile link means the person was found through a paper, a filing or a registry, not that they lack a profile. Whatever could not be checked is in 'errors' and was not filled in."
+ }
+}
