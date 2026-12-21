@@ -1,0 +1,77 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.franprzdev/talent-mcp",
+  "title": "talent-mcp",
+  "description": "People search over open sources: give it a plain-language profile and it returns named people with title, organization, country and the public record that backs each one.",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/FranprzDev/talent-mcp",
+  "repository": {
+    "url": "https://github.com/FranprzDev/talent-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "talent-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "python3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TALENT_MCP_UA",
+          "description": "User-Agent with a contact email. The SEC requires one before it answers; without it, the EDGAR leg is skipped.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TALENT_MCP_MAILTO",
+          "description": "Contact address for the OpenAlex polite pool. Defaults to the address in TALENT_MCP_UA.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TALENT_MCP_ENGINE",
+          "description": "Search backend for public profiles: duckduckgo, bing, brave or cmd. Free engines usually block servers.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TALENT_MCP_SEARCH_CMD",
+          "description": "Custom search backend: a command with {q} that prints [{\"title\",\"url\",\"snippet\"}].",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TALENT_MCP_BRAVE_KEY",
+          "description": "Brave Search API key, used when TALENT_MCP_ENGINE=brave.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "TALENT_MCP_GITHUB_TOKEN",
+          "description": "Optional GitHub token: raises the unauthenticated limits of 10 searches/minute and 60 profile reads/hour.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "source": "https://github.com/FranprzDev/talent-mcp",
+      "license": "MIT",
+      "language": "python",
+      "requires": "Python 3.10+",
+      "dependencies": "none",
+      "sources": "OpenAlex, Crossref, Semantic Scholar, SEC EDGAR, Wikidata, ORCID, GitHub, search engines",
+      "publish_checklist": [
+        "publish the package to PyPI as talent-mcp 0.2.0 (the registry verifies package ownership)",
+        "authenticate the io.github.franprzdev namespace with the GitHub account FranprzDev",
+        "run: mcp-publisher publish"
+      ]
+    }
+  }
+}
