@@ -67,22 +67,27 @@ Ejemplo de llamada:
 Salida real, de la corrida guardada en [`examples/02-transformer-experts-brazil.md`](examples/02-transformer-experts-brazil.md):
 
 ```
-1. Leonardo T. B. Santos at Research Center of Electric Energy, Rio de Janeiro, RJ Brazil (BR)
-   Why: Publishes on «Sustainable maintenance of power transformers using computational intelligence» ...
-   Evidence: medium · score 0.557
-2. Marco Antonio Marin at Companhia Paranaense de Energia, Curitiba, Brazil
-   Why: Publishes on «Thermal Experimental Evaluation of a Power Transformer Under OD/OF/ON Cooling Conditions» ...
-...
-10. Antonio M. Corvo at CTEEP, Companhia de Transmissão de Energia Elétrica Paulista, São Paulo, Brazil
+1. **Humberto de Alencar Pizza da Silva** at Universidade de São Paulo (BR)
+   Why: Publishes on «Noninvasive ageing assessment by means of polarization and depolarization currents analysis and its correlation with moisture content for power transformer life management» at Universidade de São Paulo.
+   Evidence: medium · score 0.6 · [1](https://doi.org/10.1109/tdc.2004.1432449) [2](https://doi.org/10.12988/jite.2016.6717)
+2. **Welson Bassi** at Universidade de São Paulo (BR)
+   Why: Publishes on «Noninvasive ageing assessment by means of polarization and depolarization currents analysis and its correlation with moisture content for power transformer life management» at Universidade de São Paulo.
+   Evidence: medium · score 0.6 · [1](https://doi.org/10.1109/tdc.2004.1432449)
+3. **Leonardo Hautrive Medeiros** at Universidade Federal de Santa Maria (BR)
+   Why: Publishes on «Electromagnetic–Structural Finite Element Analysis of Copper and Aluminum Windings in Power Transformers under Short-Circuit Conditions» at Universidade Federal de Santa Maria.
+   Evidence: high · score 0.568 · [1](https://doi.org/10.3390/en17163994) [2](https://doi.org/10.1109/sepoc58810.2023.10322624) [3](https://doi.org/10.1109/sepoc63090.2024.10747442)
+... 7 more, all in Brazil
 ```
 
 Y una consulta sobre plata, donde los nombres salen de filings de la SEC y no de papers:
 
 ```
-1. Hari Ravichandran — President and Chief Executive Officer at Endurance International
-   Why: Signed the S-1 filing of Endurance International as President and Chief Executive Officer ...
-2. Rachel Stack — Chief Financial Officer at Cologix US
-   Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer ...
+1. **Hari Ravichandran** — President and Chief Executive Officer at Endurance International
+   Why: Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.
+   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
+2. **Rachel Stack** — Chief Financial Officer at Cologix US
+   Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.
+   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
 ```
 
 ## De dónde salen los nombres
