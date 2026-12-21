@@ -55,7 +55,7 @@ class Candidate:
 
 
 def _name_key(name: str) -> tuple[str, str]:
-    """(surname, first initial) — the part that survives an abbreviated paper byline."""
+    """(surname, first initial), the part that survives an abbreviated paper byline."""
     parts = [part for part in normalize(name).split() if part]
     if not parts:
         return ("", "")
