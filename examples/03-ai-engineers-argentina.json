@@ -1,16 +1,16 @@
 {
  "query": "ingenieros de IA en fintech argentina",
- "ran_at": "2026-12-21 14:00 UTC",
+ "ran_at": "2026-12-21 21:55 UTC",
  "version": "0.2.0",
  "seconds": 1.0,
  "metrics": {
   "total": 10,
-  "distinct_organizations": 4,
-  "largest_org_share": 0.1,
+  "distinct_organizations": 5,
+  "largest_org_share": 0.2,
   "duplicate_names": 0,
-  "with_public_profile": 7,
+  "with_public_profile": 4,
   "on_topic_share": 1.0,
-  "median_score": 0.518
+  "median_score": 0.534
  },
  "result": {
   "query": "ingenieros de IA en fintech argentina",
@@ -23,6 +23,54 @@
   ],
   "total": 10,
   "people": [
+   {
+    "name": "Eva Koroleva",
+    "title": "",
+    "organization": "",
+    "country": "AR",
+    "why": "GitHub profile says: «🧠 Machine Learning Engineer» (AR).",
+    "profile": "https://github.com/xmarva",
+    "evidence": "low",
+    "score": 0.618,
+    "sources": [
+     {
+      "kind": "GitHub",
+      "url": "https://github.com/xmarva"
+     }
+    ]
+   },
+   {
+    "name": "Mateo Pizzolo",
+    "title": "",
+    "organization": "",
+    "country": "AR",
+    "why": "GitHub profile says: «MLOps & Machine Learning Engineer» (AR).",
+    "profile": "https://github.com/MatPizzolo",
+    "evidence": "low",
+    "score": 0.618,
+    "sources": [
+     {
+      "kind": "GitHub",
+      "url": "https://github.com/MatPizzolo"
+     }
+    ]
+   },
+   {
+    "name": "Ariel Rossanigo",
+    "title": "",
+    "organization": "",
+    "country": "AR",
+    "why": "GitHub profile says: «Developer, mostly a Machine Learning one. Data Science and Machine learning enthusiast. AI professor.» (AR).",
+    "profile": "https://github.com/arielrossanigo",
+    "evidence": "low",
+    "score": 0.618,
+    "sources": [
+     {
+      "kind": "GitHub",
+      "url": "https://github.com/arielrossanigo"
+     }
+    ]
+   },
    {
     "name": "Sasha Sierchuk",
     "title": "",
@@ -40,102 +88,6 @@
     ]
    },
    {
-    "name": "Gustavo Ezequiel Juantorena",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «Computer Science PhD | Machine Learning | AI| Computational Psychiatry » (AR).",
-    "profile": "https://github.com/GEJ1",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/GEJ1"
-     }
-    ]
-   },
-   {
-    "name": "Roxana Noelia Villafañe",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «PhD. \r\nMachine learning, deep learning, statistics, Python & R. » (AR).",
-    "profile": "https://github.com/data-datum",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/data-datum"
-     }
-    ]
-   },
-   {
-    "name": "Eva Koroleva",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «🧠 Machine Learning Engineer» (AR).",
-    "profile": "https://github.com/xmarva",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/xmarva"
-     }
-    ]
-   },
-   {
-    "name": "Mateo Pizzolo",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «MLOps & Machine Learning Engineer» (AR).",
-    "profile": "https://github.com/MatPizzolo",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/MatPizzolo"
-     }
-    ]
-   },
-   {
-    "name": "Rodolfo Bonnin",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «Quantum Machine Learning problem solver» (AR).",
-    "profile": "https://github.com/rnditdev",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/rnditdev"
-     }
-    ]
-   },
-   {
-    "name": "Ariel Rossanigo",
-    "title": "",
-    "organization": "",
-    "country": "AR",
-    "why": "GitHub profile says: «Developer, mostly a Machine Learning one. Data Science and Machine learning enthusiast. AI professor.» (AR).",
-    "profile": "https://github.com/arielrossanigo",
-    "evidence": "low",
-    "score": 0.518,
-    "sources": [
-     {
-      "kind": "GitHub",
-      "url": "https://github.com/arielrossanigo"
-     }
-    ]
-   },
-   {
     "name": "Pablo Conte",
     "title": "",
     "organization": "Centro de Investigación Bourbaki de Matemáticas",
@@ -143,7 +95,7 @@
     "why": "GitHub profile says: «Data Scientist | Python Developer | Machine & Deep Learning Engineer | Quantum Engineer» at Centro de Investigación Bourbaki de Matemáticas (AR).",
     "profile": "https://github.com/contepablod",
     "evidence": "medium",
-    "score": 0.45,
+    "score": 0.55,
     "sources": [
      {
       "kind": "GitHub",
@@ -155,11 +107,11 @@
     "name": "Alfredo Teyseyre",
     "title": "",
     "organization": "ISISTAN (CONICET/UNCPBA),Tandil,Bs. As.,Argentina",
-    "country": "",
+    "country": "AR",
     "why": "Publishes on «Evaluating Machine Learning Approaches for Evapotranspiration Estimation in the Pampean Region of Argentina» at ISISTAN (CONICET/UNCPBA),Tandil,Bs. As.,Argentina.",
     "profile": "",
     "evidence": "medium",
-    "score": 0.368,
+    "score": 0.518,
     "sources": [
      {
       "kind": "Crossref",
@@ -171,15 +123,63 @@
     "name": "Facundo Carmona",
     "title": "",
     "organization": "IHLLA (CONICET/CIC/UNCPBA),Tandil,Bs. As.,Argentina",
-    "country": "",
+    "country": "AR",
     "why": "Publishes on «Evaluating Machine Learning Approaches for Evapotranspiration Estimation in the Pampean Region of Argentina» at IHLLA (CONICET/CIC/UNCPBA),Tandil,Bs. As.,Argentina.",
     "profile": "",
     "evidence": "medium",
-    "score": 0.368,
+    "score": 0.518,
     "sources": [
      {
       "kind": "Crossref",
       "url": "https://doi.org/10.1109/argencon49523.2020.9505501"
+     }
+    ]
+   },
+   {
+    "name": "Mauro Holzman",
+    "title": "",
+    "organization": "IHLLA (CONICET/CIC/UNCPBA),Tandil,Bs. As.,Argentina",
+    "country": "AR",
+    "why": "Publishes on «Evaluating Machine Learning Approaches for Evapotranspiration Estimation in the Pampean Region of Argentina» at IHLLA (CONICET/CIC/UNCPBA),Tandil,Bs. As.,Argentina.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/argencon49523.2020.9505501"
+     }
+    ]
+   },
+   {
+    "name": "Juan Manuel Rodriguez",
+    "title": "",
+    "organization": "ISISTAN (CONICET/UNCPBA),Tandil,Bs. As.,Argentina",
+    "country": "AR",
+    "why": "Publishes on «Evaluating Machine Learning Approaches for Evapotranspiration Estimation in the Pampean Region of Argentina» at ISISTAN (CONICET/UNCPBA),Tandil,Bs. As.,Argentina.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/argencon49523.2020.9505501"
+     }
+    ]
+   },
+   {
+    "name": "Reiman Alfonso Azcuy",
+    "title": "",
+    "organization": "Centro de Estudios Fluviales e Hidro-Ambientales del Litoral (CEFHAL), Universidad Nacional del Litoral CONICET,Santa Fe,Argentina",
+    "country": "AR",
+    "why": "Publishes on «Machine Learning for Moisture Retrieval Using Landsat and SAOCOM Images» at Centro de Estudios Fluviales e Hidro-Ambientales del Litoral (CEFHAL), Universidad Nacional del Litoral CONICET,Santa Fe,Argentina.",
+    "profile": "",
+    "evidence": "medium",
+    "score": 0.518,
+    "sources": [
+     {
+      "kind": "Crossref",
+      "url": "https://doi.org/10.1109/argencon62399.2024.10735839"
      }
     ]
    }
@@ -220,10 +220,10 @@
     "reason": "no results in the page. Search engines usually block requests from servers; run the MCP from a normal connection or set TALENT_MCP_SEARCH_CMD."
    }
   ],
-  "summary": "10 people. 7 with a public profile. 0 organizations in filings.",
+  "summary": "10 people. 4 with a public profile. 0 organizations in filings.",
   "dropped": {
    "off_topic": 118,
-   "same_organization": 0
+   "same_organization": 3
   },
   "how_to_read": "Each name says where it comes from and why it fits. No profile link means the person was found through a paper, a filing or a registry, not that they lack a profile. Whatever could not be checked is in 'errors' and was not filled in."
  }

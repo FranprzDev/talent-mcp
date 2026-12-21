@@ -1,8 +1,8 @@
 {
  "query": "gente que estructura deuda para data centers",
- "ran_at": "2026-12-21 13:59 UTC",
+ "ran_at": "2026-12-21 21:55 UTC",
  "version": "0.2.0",
- "seconds": 19.2,
+ "seconds": 21.1,
  "metrics": {
   "total": 6,
   "distinct_organizations": 5,
@@ -10,7 +10,7 @@
   "duplicate_names": 0,
   "with_public_profile": 0,
   "on_topic_share": 0.833,
-  "median_score": 0.325
+  "median_score": 0.375
  },
  "result": {
   "query": "gente que estructura deuda para data centers",
@@ -34,7 +34,7 @@
     "why": "Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.",
     "profile": "",
     "evidence": "medium",
-    "score": 0.35,
+    "score": 0.45,
     "sources": [
      {
       "kind": "SEC EDGAR",
@@ -50,7 +50,7 @@
     "why": "Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.",
     "profile": "",
     "evidence": "medium",
-    "score": 0.35,
+    "score": 0.45,
     "sources": [
      {
       "kind": "SEC EDGAR",
@@ -66,7 +66,7 @@
     "why": "Signed the 6-K filing of Chindata as Director and Chief Executive Officer: the person accountable for that document.",
     "profile": "",
     "evidence": "medium",
-    "score": 0.35,
+    "score": 0.45,
     "sources": [
      {
       "kind": "SEC EDGAR",
@@ -132,8 +132,8 @@
    "VNET",
    "Cologix US",
    "Chindata",
-   "NetApp",
-   "GOOD WORKS ACQUISITION"
+   "GOOD WORKS ACQUISITION",
+   "NetApp"
   ],
   "registries": [
    {

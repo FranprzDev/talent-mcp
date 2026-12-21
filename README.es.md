@@ -84,10 +84,10 @@ Y una consulta sobre plata, donde los nombres salen de filings de la SEC y no de
 ```
 1. **Hari Ravichandran**, President and Chief Executive Officer at Endurance International
    Why: Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.
-   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
+   Evidence: medium · score 0.45 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
 2. **Rachel Stack**, Chief Financial Officer at Cologix US
    Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.
-   Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
+   Evidence: medium · score 0.45 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
 ```
 
 ## De dónde salen los nombres
@@ -103,9 +103,10 @@ Cuatro patas, cada una con su evidencia, todas abiertas y sin claves:
 
 - **El tema tiene que estar.** Quien viene de literatura tiene que coincidir con las dos primeras palabras del sujeto («power transformer», «data center»). Un paper sobre titulización no es un paper sobre data centers.
 - **O la organización tiene que ser la que la consulta apunta.** Quien firmó el filing ABS de una empresa de data centers responde «quién estructura deuda de data centers» aunque su propio registro no repita las palabras.
-- **El orden** es la proporción de palabras de la consulta que cubre el registro de la persona, más si su organización es una de las que salieron de los filings, más el país cuando la consulta lo nombra, más si una segunda fuente la confirma.
+- **El orden** es la proporción de palabras de la consulta que cubre el registro de la persona, más si su organización es una de las que salieron de los filings, más el país cuando la consulta lo nombra, más si su propio registro nombra el rol que la consulta pide («ingenieros», «founders»), más si una segunda fuente la confirma.
 - **Diversidad**: como máximo `max_per_org` personas de la misma organización (2 por defecto), así un laboratorio o una empresa no llenan la lista.
-- **Deduplicación** une a la misma persona entre fuentes, incluso con firma abreviada («H. Schau» y «Hermann Schau» son la misma persona si la empresa coincide), y conserva todas las fuentes que la respaldan.
+- **El país se lee como palabra completa.** «New Mexico» es un estado de EE. UU., no México; cuando la fuente no da código de país se lee la afiliación («Universidad de Chile» es Chile).
+- **Deduplicación** une a la misma persona entre fuentes, incluso con firma abreviada («H. Schau» y «Hermann Schau» son la misma persona si la empresa coincide) y con el mismo nombre completo en el mismo documento (dos fuentes escriben la misma afiliación con otras palabras), y conserva todas las fuentes que la respaldan.
 - **Sin relleno.** Si nada pasa el filtro, la herramienta devuelve una lista vacía con un `warning` y el motivo, en vez de ocupar el lugar.
 
 Niveles de evidencia: `high` (dos fuentes independientes confirman la organización), `medium` (una), `low` (solo identidad, puede ser un homónimo), `unverified` (ninguna).
@@ -116,9 +117,9 @@ Tres consultas de referencia, corridas contra las fuentes reales, con la salida 
 
 | consulta | antes | después |
 | --- | --- | --- |
-| deuda para data centers | 1 persona, fuera de tema | 6 personas, 5 con cargo, de los filings de empresas de data centers |
+| deuda para data centers | 1 persona, fuera de tema | 6 personas, 3 con cargo, de los filings de empresas de data centers |
 | expertos en transformadores en Brasil | 10 personas, **0 en Brasil** | 10 personas, **10 en Brasil**, 7 organizaciones |
-| ingenieros de IA en fintech argentina | 10 personas, **0 en Argentina** | 10 personas, **10 en Argentina**, 7 con perfil público |
+| ingenieros de IA en fintech argentina | 10 personas, **0 en Argentina** | 10 personas, **10 en Argentina**, 4 con perfil público |
 
 Para reproducirlas:
 
@@ -163,7 +164,7 @@ Esto es importante y está en el código, no solo acá:
 python3 -m unittest discover -s tests -v
 ```
 
-26 tests, sin red: interpretación de la consulta, país, unión de nombres abreviados, tope por organización, filtro de tema, lectura de bloques de firma y el handshake de MCP.
+31 tests, sin red: interpretación de la consulta, país, unión de nombres abreviados, tope por organización, filtro de tema, lectura de bloques de firma y el handshake de MCP.
 
 ## Estructura
 
