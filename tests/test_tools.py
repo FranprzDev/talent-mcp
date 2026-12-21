@@ -66,6 +66,13 @@ class TestQuery(Base):
         self.assertTrue(money.wants_organizations)
         self.assertFalse(money.wants_engineers)
 
+    def test_country_is_read_as_whole_words(self):
+        self.assertIsNone(query.country_from_text("Sandia National Laboratories Albuquerque, New Mexico"))
+        self.assertIsNone(query.country_from_text("New Mexico State University"))
+        self.assertEqual(query.country_from_text("Banco de Mexico, Mexico City"), "MX")
+        self.assertEqual(query.country_from_text("Universidad de Chile, Santiago"), "CL")
+        self.assertEqual(query.detect_country("power transformer ageing Brazil"), "BR")
+
     def test_normalize_and_singular(self):
         self.assertEqual(query.normalize("José  P. Núñez"), "jose p nunez")
         self.assertEqual(query.singular("transformers"), "transformer")
@@ -93,6 +100,23 @@ class TestScoring(Base):
         self.assertEqual(merged[0].name, "Hermann Schau")
         self.assertEqual(len(merged[0].sources), 2)
         self.assertEqual(merged[0].evidence, "high")
+
+    def test_merges_the_same_person_described_by_two_sources(self):
+        openalex = Candidate(
+            name="Carolina F. Cubillos",
+            organization="Universidad de Antofagasta; Centre for Biotechnology and Bioengineering",
+            topics=["Lithium extraction from brine"],
+            sources=[{"kind": "OpenAlex", "url": "https://doi.org/10.1/abc"}],
+        )
+        crossref = Candidate(
+            name="Carolina F. Cubillos",
+            organization="Laboratorio de Complejidad Microbiana, Universidad de Antofagasta, Chile",
+            topics=["Lithium extraction from brine"],
+            sources=[{"kind": "Crossref", "url": "https://doi.org/10.1/abc"}],
+        )
+        merged = scoring.merge([openalex, crossref])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(len(merged[0].sources), 2)
 
     def test_does_not_merge_namesakes_at_different_companies(self):
         rows = [
@@ -261,6 +285,81 @@ class TestSearchPeople(Base):
         )
         self.assertEqual(result["total"], 0)
         self.assertIn("warning", result)
+
+    def test_literature_outside_the_named_country_is_dropped(self):
+        self.stub_sources(
+            literature=[
+                {
+                    "name": "Chris Forsythe",
+                    "organization": "Sandia National Laboratories Albuquerque, New Mexico",
+                    "country": "",
+                    "work": "User-Driven Product Data Manager System Design",
+                    "url": "https://doi.org/10.1/nm",
+                    "source": "OpenAlex",
+                }
+            ]
+        )
+        result = tools.search_people(
+            "product managers at fintechs in Mexico",
+            limit=5,
+            terms="product manager fintech payments Mexico",
+            country="MX",
+        )
+        self.assertEqual(result["total"], 0)
+        self.assertIn("warning", result)
+
+    def test_country_comes_from_the_affiliation_when_the_source_has_none(self):
+        self.stub_sources()
+        sources.crossref_authors = lambda *a, **k: [
+            {
+                "name": "Norman Toro",
+                "organization": "Universidad de Chile, Santiago",
+                "country": "",
+                "work": "Lithium extraction from brine in the Salar de Atacama",
+                "url": "https://doi.org/10.1/cl",
+                "source": "Crossref",
+            }
+        ]
+        result = tools.search_people(
+            "expertos en litio en Chile",
+            limit=5,
+            terms="lithium extraction brine Chile",
+            country="CL",
+        )
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["people"][0]["country"], "CL")
+
+    def test_a_github_login_is_not_a_name(self):
+        self.stub_sources(
+            engineers=[
+                {
+                    "name": "Sergei Ivanov",
+                    "login": "sergei-blockchain",
+                    "organization": "",
+                    "country": "AR",
+                    "bio": "Solidity and blockchain developer",
+                    "url": "https://github.com/sergei-blockchain",
+                    "source": "GitHub",
+                },
+                {
+                    "name": "sergei-blockchain",
+                    "login": "sergei-blockchain",
+                    "organization": "",
+                    "country": "AR",
+                    "bio": "Solidity and blockchain developer",
+                    "url": "https://github.com/otro",
+                    "source": "GitHub",
+                },
+            ]
+        )
+        result = tools.search_people(
+            "blockchain developers in Argentina",
+            limit=5,
+            terms="blockchain solidity Argentina",
+            country="AR",
+        )
+        names = [person["name"] for person in result["people"]]
+        self.assertEqual(names, ["Sergei Ivanov"])
 
     def test_filings_leg_only_runs_for_money_queries(self):
         self.stub_sources()
