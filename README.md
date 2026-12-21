@@ -1,6 +1,6 @@
 # talent-mcp
 
-Give it what you are looking for — "people who structured debt for data centers", "power transformer experts in Brazil", "AI engineers at Argentine fintechs" — and it returns **names**: real people with their title, organization, country, why they fit and the link to the public record that backs them.
+Give it what you are looking for: "people who structured debt for data centers", "power transformer experts in Brazil", "AI engineers at Argentine fintechs". It returns **names**: real people with their title, organization, country, why they fit and the link to the public record that backs them.
 
 It is an MCP server. You connect it to Claude, ChatGPT or Cursor and use it in your own words. No paid keys, no dependencies, no scraping behind a login.
 
@@ -24,7 +24,7 @@ export TALENT_MCP_UA='talent-mcp/0.2 (you@example.com)'
 
 ## Connect it
 
-**Claude Desktop / Claude Code / Cursor** — add it to the MCP config:
+**Claude Desktop / Claude Code / Cursor**, add it to the MCP config:
 
 ```json
 {
@@ -41,7 +41,7 @@ export TALENT_MCP_UA='talent-mcp/0.2 (you@example.com)'
 
 Claude Desktop reads `claude_desktop_config.json`; Cursor reads `~/.cursor/mcp.json`; Claude Code takes the same block in `.mcp.json`.
 
-**ChatGPT** — needs a remote endpoint, so run the server behind a small HTTP wrapper (or use a connector that speaks stdio). The tools are the same; nothing in the server assumes a local client.
+**ChatGPT**, needs a remote endpoint, so run the server behind a small HTTP wrapper (or use a connector that speaks stdio). The tools are the same; nothing in the server assumes a local client.
 
 ## The tools
 
@@ -82,10 +82,10 @@ Real output, from the run saved in [`examples/02-transformer-experts-brazil.md`]
 And a query about money, where the names come from SEC filings instead of papers:
 
 ```
-1. **Hari Ravichandran** — President and Chief Executive Officer at Endurance International
+1. **Hari Ravichandran**, President and Chief Executive Officer at Endurance International
    Why: Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.
    Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
-2. **Rachel Stack** — Chief Financial Officer at Cologix US
+2. **Rachel Stack**, Chief Financial Officer at Cologix US
    Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.
    Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
 ```
@@ -94,10 +94,10 @@ And a query about money, where the names come from SEC filings instead of papers
 
 Four legs, each with its own evidence, all open and keyless:
 
-- **Literature** — OpenAlex and Crossref. Searching *works* (not author names) is what keeps the result on topic, and `institutions.country_code` is what honors "in Brazil" instead of hoping for the best.
-- **Filings and executives** — SEC EDGAR full-text search, the signature block of the filing (the officer who signs it is named with their title), and Wikidata for who is listed at those companies. This leg only runs when the query is about money or organizations; on a purely technical subject it would drag in whoever signed an unrelated document that mentioned the same words.
-- **Engineers** — GitHub user search. The only free source where a working engineer shows up with the company they work for and what they work on.
-- **Public profiles** — what a search engine has indexed (`site:linkedin.com/in`). Needs a search engine that answers servers; see below.
+- **Literature**, OpenAlex and Crossref. Searching *works* (not author names) is what keeps the result on topic, and `institutions.country_code` is what honors "in Brazil" instead of hoping for the best.
+- **Filings and executives**, SEC EDGAR full-text search, the signature block of the filing (the officer who signs it is named with their title), and Wikidata for who is listed at those companies. This leg only runs when the query is about money or organizations; on a purely technical subject it would drag in whoever signed an unrelated document that mentioned the same words.
+- **Engineers**, GitHub user search. The only free source where a working engineer shows up with the company they work for and what they work on.
+- **Public profiles**, what a search engine has indexed (`site:linkedin.com/in`). Needs a search engine that answers servers; see below.
 
 ## How it decides what to show
 
@@ -143,9 +143,9 @@ This matters, and it is in the code, not only here:
 | `TALENT_MCP_UA` | User-Agent; the SEC requires an email | no email (EDGAR disabled) |
 | `TALENT_MCP_MAILTO` | contact for the OpenAlex polite pool | taken from the UA |
 | `TALENT_MCP_ENGINE` | `duckduckgo`, `bing`, `brave` or `cmd` | `duckduckgo` |
-| `TALENT_MCP_SEARCH_CMD` | your own search backend, with `{q}` | — |
-| `TALENT_MCP_BRAVE_KEY` | Brave Search API key | — |
-| `TALENT_MCP_GITHUB_TOKEN` | raises GitHub's 10 searches/min and 60 profile reads/hour | — |
+| `TALENT_MCP_SEARCH_CMD` | your own search backend, with `{q}` |, |
+| `TALENT_MCP_BRAVE_KEY` | Brave Search API key |, |
+| `TALENT_MCP_GITHUB_TOKEN` | raises GitHub's 10 searches/min and 60 profile reads/hour |, |
 | `TALENT_MCP_CACHE` | cache folder | `~/.cache/talent-mcp` |
 | `TALENT_MCP_MIN_INTERVAL` | seconds between calls to the same host | `1.0` |
 

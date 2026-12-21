@@ -97,7 +97,7 @@ def render_markdown(entry: dict) -> str:
     for index, person in enumerate(result["people"], start=1):
         head = f"{index}. **{person['name']}**"
         if person["title"]:
-            head += f" — {person['title']}"
+            head += f", {person['title']}"
         if person["organization"]:
             head += f" at {person['organization']}"
         if person["country"]:

@@ -1,6 +1,6 @@
 # talent-mcp
 
-Le das lo que buscás —«gente que estructuraba deuda para data centers», «expertos en transformadores de potencia en Brasil», «ingenieros de IA en fintechs argentinas»— y te devuelve **nombres**: personas concretas con cargo, organización, país, por qué encajan y el link al registro público que las respalda.
+Le das lo que buscás: «gente que estructuraba deuda para data centers», «expertos en transformadores de potencia en Brasil» o «ingenieros de IA en fintechs argentinas». Te devuelve **nombres**: personas concretas con cargo, organización, país, por qué encajan y el link al registro público que las respalda.
 
 Es un servidor MCP. Se conecta a Claude, ChatGPT o Cursor y se usa desde ahí, en tus palabras. Sin claves pagas, sin dependencias, sin scraping detrás de un login.
 
@@ -24,7 +24,7 @@ export TALENT_MCP_UA='talent-mcp/0.2 (tu@correo.com)'
 
 ## Conectarlo
 
-**Claude Desktop / Claude Code / Cursor** — agregalo a la config MCP:
+**Claude Desktop / Claude Code / Cursor**, agregalo a la config MCP:
 
 ```json
 {
@@ -41,7 +41,7 @@ export TALENT_MCP_UA='talent-mcp/0.2 (tu@correo.com)'
 
 Claude Desktop lee `claude_desktop_config.json`; Cursor lee `~/.cursor/mcp.json`; Claude Code toma el mismo bloque en `.mcp.json`.
 
-**ChatGPT** — necesita un endpoint remoto, así que hay que correr el servidor detrás de un wrapper HTTP chico (o usar un conector que hable stdio). Las herramientas son las mismas: nada en el servidor asume un cliente local.
+**ChatGPT**, necesita un endpoint remoto, así que hay que correr el servidor detrás de un wrapper HTTP chico (o usar un conector que hable stdio). Las herramientas son las mismas: nada en el servidor asume un cliente local.
 
 ## Las herramientas
 
@@ -82,10 +82,10 @@ Salida real, de la corrida guardada en [`examples/02-transformer-experts-brazil.
 Y una consulta sobre plata, donde los nombres salen de filings de la SEC y no de papers:
 
 ```
-1. **Hari Ravichandran** — President and Chief Executive Officer at Endurance International
+1. **Hari Ravichandran**, President and Chief Executive Officer at Endurance International
    Why: Signed the DRS filing of Endurance International as President and Chief Executive Officer: the person accountable for that document.
    Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1237746/000095012313004107/0000950123-13-004107.txt)
-2. **Rachel Stack** — Chief Financial Officer at Cologix US
+2. **Rachel Stack**, Chief Financial Officer at Cologix US
    Why: Signed the ABS-15G filing of Cologix US as Chief Financial Officer: the person accountable for that document.
    Evidence: medium · score 0.35 · [1](https://www.sec.gov/Archives/edgar/data/1896619/000119312521345340/0001193125-21-345340.txt)
 ```
@@ -94,10 +94,10 @@ Y una consulta sobre plata, donde los nombres salen de filings de la SEC y no de
 
 Cuatro patas, cada una con su evidencia, todas abiertas y sin claves:
 
-- **Literatura** — OpenAlex y Crossref. Buscar *trabajos* (no nombres de autor) es lo que mantiene el resultado en tema, y `institutions.country_code` es lo que hace que «en Brasil» signifique Brasil.
-- **Filings y ejecutivos** — búsqueda full-text de SEC EDGAR, el bloque de firma del filing (quien lo firma aparece con su cargo) y Wikidata para quién figura en esas empresas. Esta pata corre solo cuando la consulta es sobre plata u organizaciones: en un tema técnico arrastraría a quien firmó un documento que mencionaba las mismas palabras.
-- **Ingenieros** — búsqueda de usuarios de GitHub. Es la única fuente gratuita donde un ingeniero aparece con la empresa en la que trabaja y lo que hace.
-- **Perfiles públicos** — lo que un buscador ya indexó (`site:linkedin.com/in`). Necesita un buscador que responda a servidores; ver abajo.
+- **Literatura**, OpenAlex y Crossref. Buscar *trabajos* (no nombres de autor) es lo que mantiene el resultado en tema, y `institutions.country_code` es lo que hace que «en Brasil» signifique Brasil.
+- **Filings y ejecutivos**, búsqueda full-text de SEC EDGAR, el bloque de firma del filing (quien lo firma aparece con su cargo) y Wikidata para quién figura en esas empresas. Esta pata corre solo cuando la consulta es sobre plata u organizaciones: en un tema técnico arrastraría a quien firmó un documento que mencionaba las mismas palabras.
+- **Ingenieros**, búsqueda de usuarios de GitHub. Es la única fuente gratuita donde un ingeniero aparece con la empresa en la que trabaja y lo que hace.
+- **Perfiles públicos**, lo que un buscador ya indexó (`site:linkedin.com/in`). Necesita un buscador que responda a servidores; ver abajo.
 
 ## Cómo decide qué mostrar
 
@@ -143,9 +143,9 @@ Esto es importante y está en el código, no solo acá:
 | `TALENT_MCP_UA` | User-Agent; la SEC exige un correo | sin correo (EDGAR deshabilitado) |
 | `TALENT_MCP_MAILTO` | contacto para el pool de cortesía de OpenAlex | se toma del UA |
 | `TALENT_MCP_ENGINE` | `duckduckgo`, `bing`, `brave` o `cmd` | `duckduckgo` |
-| `TALENT_MCP_SEARCH_CMD` | tu propio backend de búsqueda, con `{q}` | — |
-| `TALENT_MCP_BRAVE_KEY` | clave de Brave Search | — |
-| `TALENT_MCP_GITHUB_TOKEN` | sube el límite de GitHub (10 búsquedas/min y 60 lecturas de perfil/hora) | — |
+| `TALENT_MCP_SEARCH_CMD` | tu propio backend de búsqueda, con `{q}` |, |
+| `TALENT_MCP_BRAVE_KEY` | clave de Brave Search |, |
+| `TALENT_MCP_GITHUB_TOKEN` | sube el límite de GitHub (10 búsquedas/min y 60 lecturas de perfil/hora) |, |
 | `TALENT_MCP_CACHE` | carpeta de caché | `~/.cache/talent-mcp` |
 | `TALENT_MCP_MIN_INTERVAL` | segundos entre llamadas al mismo host | `1.0` |
 
