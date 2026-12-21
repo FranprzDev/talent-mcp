@@ -179,6 +179,15 @@ bench/run_benchmarks.py tres búsquedas reales, escritas en examples/
 examples/               la salida cruda de esas corridas
 ```
 
+## Registrarlo en el registro MCP
+
+`server.json` es el manifiesto para el [registro oficial de MCP](https://registry.modelcontextprotocol.io), con el nombre `io.github.franprzdev/talent-mcp`. Faltan dos pasos y los dos los tiene que hacer el dueño de la cuenta, porque los dos prueban propiedad:
+
+1. Publicar el paquete: `python3 -m build && twine upload dist/*`. El nombre `talent-mcp` estaba libre en PyPI al escribir esto (chequeado el 21/12/2026); el registro verifica que el paquete exista antes de aceptar la entrada.
+2. Desde la raíz del repositorio: `mcp-publisher login github` (como FranprzDev, que es dueño del namespace) y después `mcp-publisher publish`.
+
+No hay que tocar nada del servidor: el manifiesto ya trae el transporte, el runtime y las variables de entorno opcionales.
+
 ## Licencia
 
 MIT. Ver `LICENSE`.
