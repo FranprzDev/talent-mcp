@@ -4,19 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "talent-mcp"
-version = "0.1.0"
-description = "MCP para buscar personas muy específicas en fuentes abiertas, con la evidencia al lado"
+version = "0.2.0"
+description = "People search over open sources, with the evidence next to each name"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Francisco Pérez" }]
+authors = [{ name = "Francisco Perez", email = "franutn23@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "people-search", "talent", "open-data", "recruiting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
 dependencies = []
 
+[project.optional-dependencies]
+dev = []
+
+[project.urls]
+Homepage = "https://github.com/FranprzDev/talent-mcp"
+Repository = "https://github.com/FranprzDev/talent-mcp"
+Issues = "https://github.com/FranprzDev/talent-mcp/issues"
+
 [project.scripts]
-talent-mcp = "talent_mcp.servidor:main"
+talent-mcp = "talent_mcp.server:main"
 
 [tool.setuptools]
 packages = ["talent_mcp"]
 
 [tool.setuptools.package-data]
-talent_mcp = ["catalogo.json"]
+talent_mcp = ["catalog.json"]

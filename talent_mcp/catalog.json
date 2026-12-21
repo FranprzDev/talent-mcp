@@ -1,0 +1,182 @@
+{
+  "updated": "2026-12-21",
+  "note": "Public sources that publish rosters, committees and documents with names and roles. Each entry says what is published and how to look it up. Nothing here is scraped behind a login.",
+  "sources": [
+    {
+      "id": "iec-tc14",
+      "name": "IEC TC 14 — Power transformers",
+      "type": "committee",
+      "organization": "International Electrotechnical Commission",
+      "country": "INT",
+      "url": "https://www.iec.ch/dyn/www/f?p=103:29:::::FSP_ORG_ID:1224",
+      "publishes": "Committee structure, working groups and maintenance teams, member countries with P/O status, officers (chair, secretary) and technical contact points.",
+      "how_to_look_up": "Public dashboard, no key. Open the TC and read 'Structure' and 'Membership'.",
+      "keywords": ["transformers", "transformer", "high voltage", "hvdc", "standards", "iec", "power"]
+    },
+    {
+      "id": "iec-tc14-countries",
+      "name": "IEC TC 14 — member countries and experts",
+      "type": "roster",
+      "organization": "IEC / IEEE PES Transformers Committee",
+      "country": "INT",
+      "url": "https://grouper.ieee.org/groups/transformers/meetings/S2024-Vancouver/Minutes/S24-LiaisonReport-IECTC.pdf",
+      "publishes": "TC 14 liaison report to the IEEE transformers committee: how many member countries and active experts, and which IEEE subcommittee covers each group.",
+      "how_to_look_up": "Public PDF in the IEEE PES Transformers Committee repository.",
+      "keywords": ["transformers", "experts", "committee", "roster", "iec", "ieee"]
+    },
+    {
+      "id": "cigre-a2",
+      "name": "CIGRE SC A2 — Power transformers and reactors",
+      "type": "committee",
+      "organization": "CIGRE",
+      "country": "INT",
+      "url": "https://www.cigre.org/article/a2---power-transformers-and-reactors",
+      "publishes": "Study committee scope, officers (chair, secretary) and contacts. Session papers are published with author and country.",
+      "how_to_look_up": "Public study committee page; papers live in the CIGRE session library.",
+      "keywords": ["transformers", "reactors", "cigre", "a2", "high voltage"]
+    },
+    {
+      "id": "cigre-national-committees",
+      "name": "CIGRE — national committees (rosters by country)",
+      "type": "roster",
+      "organization": "CIGRE",
+      "country": "INT",
+      "url": "https://www.cigre.nl/en/study-committee-members-a2/",
+      "publishes": "Example of a national committee publishing its study committee members with name, company and email: the same format repeats in several countries.",
+      "how_to_look_up": "Each national committee site (cigre.<country>). It is the way to reach experts who never publish.",
+      "keywords": ["cigre", "national committee", "roster", "members", "countries"]
+    },
+    {
+      "id": "ieee-transformers-officers",
+      "name": "IEEE PES Transformers Committee — officers and subcommittees",
+      "type": "roster",
+      "organization": "IEEE Power & Energy Society",
+      "country": "US",
+      "url": "https://www.transformerscommittee.org/subcommittees/admin/officers/",
+      "publishes": "Full org chart: chair, vice chair, secretary, treasurer, standards and every subcommittee chair (power transformers, distribution, bushings, HVDC, fluids), with company and email.",
+      "how_to_look_up": "Public page; the member roster is requested from the committee and meeting minutes are open.",
+      "keywords": ["transformers", "ieee", "committee", "subcommittee", "standards", "united states"]
+    },
+    {
+      "id": "ieee-transformers",
+      "name": "IEEE PES Transformers Committee",
+      "type": "committee",
+      "organization": "IEEE Power & Energy Society",
+      "country": "US",
+      "url": "https://www.transformerscommittee.org/",
+      "publishes": "Twice-yearly meetings, minutes, guides and transformer standard status. This is where manufacturers, utilities and consultants meet.",
+      "how_to_look_up": "Public site; each meeting's minutes include the attendee list.",
+      "keywords": ["transformers", "ieee", "minutes", "meetings", "standards"]
+    },
+    {
+      "id": "sec-edgar-fts",
+      "name": "SEC EDGAR — full-text search",
+      "type": "registry",
+      "organization": "U.S. Securities and Exchange Commission",
+      "country": "US",
+      "url": "https://efts.sec.gov/LATEST/search-index?q=%22data%20center%22&forms=ABS-15G",
+      "publishes": "Every filing: issuer, form, date and who signs it. It is how you find who structured or filed a debt deal, and with which banks.",
+      "how_to_look_up": "Public API, no key; send an identifiable User-Agent and filter by form (ABS-15G, 8-K, S-1).",
+      "keywords": ["deals", "abs", "debt", "spv", "filings", "issuer", "bank", "sec", "securitization"]
+    },
+    {
+      "id": "kbra",
+      "name": "KBRA — data center ABS presale reports",
+      "type": "documents",
+      "organization": "Kroll Bond Rating Agency",
+      "country": "US",
+      "url": "https://www.kbra.com/",
+      "publishes": "Presale reports with issuer, manager, servicer, trustee, deal size and structure. The rating announcement is public; the full report needs a subscription.",
+      "how_to_look_up": "Public publication search by sector (ABS / Data Centers).",
+      "keywords": ["abs", "data center", "presale", "ratings", "debt", "issuer"]
+    },
+    {
+      "id": "spglobal-ratings",
+      "name": "S&P Global Ratings — presales",
+      "type": "documents",
+      "organization": "S&P Global",
+      "country": "US",
+      "url": "https://www.spglobal.com/ratings/en/",
+      "publishes": "Presale reports for data center revenue notes with issuer, manager, servicer, trustee and the bank that structures and places the deal.",
+      "how_to_look_up": "Public ratings search; ABS presales are readable without a key.",
+      "keywords": ["abs", "presale", "ratings", "data center", "structuring advisor"]
+    },
+    {
+      "id": "fitch",
+      "name": "Fitch Ratings — structured finance presales",
+      "type": "documents",
+      "organization": "Fitch Ratings",
+      "country": "US",
+      "url": "https://www.fitchratings.com/",
+      "publishes": "Data center ABS presales with co-issuers, servicer, trustee and the placing banks (co-structuring advisor, lead left bookrunner).",
+      "how_to_look_up": "Public search by Structured Finance sector.",
+      "keywords": ["abs", "presale", "structured finance", "data center", "bookrunner"]
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref — publication metadata",
+      "type": "literature",
+      "organization": "Crossref",
+      "country": "INT",
+      "url": "https://api.crossref.org/works?query.bibliographic=power%20transformer%20ageing",
+      "publishes": "Authors, declared affiliation, ORCID, journal, year and DOI for each work. The most stable way to answer 'who publishes about X'.",
+      "how_to_look_up": "Public REST API, no key (query.bibliographic, query.affiliation, rows, filter=from-pub-date).",
+      "keywords": ["literature", "authors", "papers", "doi", "publications"]
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex — works, authors and institutions",
+      "type": "literature",
+      "organization": "OurResearch",
+      "country": "INT",
+      "url": "https://api.openalex.org/works?search=power%20transformer%20ageing&filter=institutions.country_code:BR",
+      "publishes": "Authors with the institution and country they list on each work, plus work counts and citations. Works can be filtered by institution country, which is how a country constraint is honored.",
+      "how_to_look_up": "Public API; without a key it shares one daily budget per IP and can return zero results with a notice. Add mailto= to get the polite pool.",
+      "keywords": ["literature", "authors", "institutions", "openalex"]
+    },
+    {
+      "id": "semantic-scholar",
+      "name": "Semantic Scholar — papers and authors",
+      "type": "literature",
+      "organization": "Allen Institute for AI",
+      "country": "US",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=power%20transformer",
+      "publishes": "Papers with their author list, year, venue and DOI.",
+      "how_to_look_up": "Public API, no key, with an aggressive rate limit (frequent 429s); a free key raises it.",
+      "keywords": ["literature", "papers", "authors", "semantic scholar"]
+    },
+    {
+      "id": "github",
+      "name": "GitHub — engineers with a public profile",
+      "type": "registry",
+      "organization": "GitHub",
+      "country": "INT",
+      "url": "https://api.github.com/search/users?q=fintech+location:Argentina",
+      "publishes": "Public user profiles with name, company, location, bio and profile URL. The only free source here where a working engineer shows up with the company they work for.",
+      "how_to_look_up": "Public API without a key: 10 searches/minute and 60 profile reads/hour per IP. Set TALENT_MCP_GITHUB_TOKEN to raise it.",
+      "keywords": ["engineers", "developers", "software", "github", "fintech", "ai", "machine learning"]
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID — researcher registry",
+      "type": "registry",
+      "organization": "ORCID",
+      "country": "INT",
+      "url": "https://pub.orcid.org/v3.0/expanded-search/?q=family-name:Tenbohlen",
+      "publishes": "Researcher identity, declared institution and the works linked to the ORCID.",
+      "how_to_look_up": "Public API with Accept: application/json; search by given-names and family-name.",
+      "keywords": ["identity", "researchers", "orcid", "affiliation"]
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata — identity and description",
+      "type": "registry",
+      "organization": "Wikimedia",
+      "country": "INT",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Michael%20Intrator&language=en&format=json",
+      "publishes": "The person entity with description and links, and for executives the employer and positions held: it is the free source that answers 'who runs this company'.",
+      "how_to_look_up": "Public MediaWiki API (wbsearchentities) and the SPARQL endpoint at query.wikidata.org, no key.",
+      "keywords": ["identity", "disambiguate", "wikidata", "executives", "ceo", "employer"]
+    }
+  ]
+}
